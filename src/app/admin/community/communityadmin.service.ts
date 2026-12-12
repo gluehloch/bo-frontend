@@ -29,4 +29,28 @@ export class CommunityAdminService extends BetofficeService {
             this.communityAdminUrl + 'communities?' + validUriParam);
     }
 
+    findCommunity(communityShortName: string): Observable<Rest.CommunityJson> {
+        return this.http.get<Rest.CommunityJson>(
+            this.communityAdminUrl + 'community/' + encodeURIComponent(communityShortName));
+    }
+
+    findParties(seasonId: number): Observable<Array<Rest.SeasonMemberJson>> {
+        return this.http.get<Array<Rest.SeasonMemberJson>>(this.adminUrl + 'season/' + seasonId + '/user');
+    }
+
+    findPotentialParties(seasonId: number): Observable<Array<Rest.SeasonMemberJson>> {
+        return this.http.get<Array<Rest.SeasonMemberJson>>(
+            this.adminUrl + 'season/' + seasonId + '/potentialuser');
+    }
+
+    unused_dddUser(seasonId: number, members: Array<Rest.SeasonMemberJson>): Observable<Array<Rest.SeasonMemberJson>> {
+        return this.http.post<Array<Rest.SeasonMemberJson>>(
+            this.adminUrl + 'season/' + seasonId + '/user/add', members);
+    }
+
+    unused_removeUser(seasonId: number, members: Array<Rest.SeasonMemberJson>): Observable<Array<Rest.SeasonMemberJson>> {
+        return this.http.post<Array<Rest.SeasonMemberJson>>(
+            this.adminUrl + 'season/' + seasonId + '/user/remove', members);
+    }
+
 }

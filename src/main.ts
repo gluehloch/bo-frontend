@@ -240,11 +240,13 @@ bootstrapApplication(AppComponent, {
                 canActivate: [AdministrationCanActivate]
             },
             {
-                path: 'chiefop/community/update/:id',
+                path: 'chiefop/community/:shortName',
                 component: CommunityUpdateComponent,
                 canActivate: [AdministrationCanActivate]
-            }
-        ]))
+            },
+        ], {
+                bindToComponentInputs: true,
+        }))
     ]
 })
     .catch(err => console.log(err));
