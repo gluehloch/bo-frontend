@@ -66,7 +66,7 @@ export class CommunityAdminComponent implements OnInit {
     }
 
     updateCommunity(community: Rest.CommunityJson) {
-        this.router.navigate(['./chiefop/community/update', community.id]);
+        this.router.navigate(['./chiefop/community/update', community.shortName]);
     }
 
     /*
