@@ -1,13 +1,10 @@
-import { map } from 'rxjs/operators';
-
 import { Component, Input, OnInit, signal } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { FormsModule } from '@angular/forms';
 
-import { CommunityUpdateService } from "./communityupdate.service";
-
 import { AuthenticationWarningComponent } from '../../../authenticationwarning/authenticationwarning.component';
 import { SpinnerComponent } from 'src/app/shared/spinner/spinner.component';
+import { CommunityAdminService } from '../communityadmin.service';
 
 type PartialCommunityJson = {
     id: number;
@@ -46,8 +43,8 @@ export class CommunityUpdateComponent implements OnInit {
     };
 
     @Input()
-    set id(communityId: number) {
-        this.communityUpdateService.findCommunity(communityId).subscribe(
+    set shortName(communityShortName: string) {
+        this.communityAdminService.findCommunity(communityShortName).subscribe(
             (community: Rest.CommunityJson) => this.model = community,
             (error) => console.error(error),
             ()  => this.contentReady.set(true)
@@ -57,7 +54,7 @@ export class CommunityUpdateComponent implements OnInit {
     constructor(
         private router: Router,
         private route: ActivatedRoute,
-        private communityUpdateService: CommunityUpdateService) {
+        private communityAdminService: CommunityAdminService) {
     }
 
     ngOnInit() {
