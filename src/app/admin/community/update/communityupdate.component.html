@@ -21,7 +21,14 @@
     </div>
     <div class="mb-3">
       <label for="season" class="form-label">Meisterschaft</label>
-      <input class="form-control" id="season" name="season" [(ngModel)]="model.season.name" />
+      <!--
+      <input class="form-control" id="season" name="season" [(ngModel)]="model.season" />
+      -->
+      <select class="form-control" id="season" name="season" [(ngModel)]="model.season">
+        @for (season of seasons; track season; let index = $index) {
+            <option [ngValue]="season">{{season.name}} {{season.year}}</option>
+        }
+      </select>
     </div>
     <!--
     <div class="mb-3">
