@@ -33,9 +33,17 @@ export class ProfileComponent implements OnInit {
         private navigationRouterService: NavigationRouterService) {
     }
 
-    private handleError(error: any): void {
+    private handleError(error: any, form?: NgForm): void {
+        this.error = error;
         if (error.status === 403) {
             this.modalService.open('AuthenticationWarningComponent', error.status);
+        } else if (error.status === 400 && form) {
+            if (error.error.USER_MAIL_IS_NOT_VALID) {
+                const mailControl = form.controls['mail'];
+                mailControl.setErrors({...mailControl.errors});
+            }
+        } else {
+            console.error('Unhandled error: ', error);
         }
     }
     
@@ -48,8 +56,6 @@ export class ProfileComponent implements OnInit {
                 }
             },
             error: (error) => {
-                console.error('Error: ', error);
-                this.error = error;
                 this.handleError(error);
             },
             complete: () => {
@@ -71,8 +77,8 @@ export class ProfileComponent implements OnInit {
                     }
                 },
                 error: (error) => {
-                    console.error('Error: ', error);
-                    this.error = error;
+                    this.handleError(error, form);
+                    this.loading.set(false);
                 },
                 complete: () => {
                     form.form.markAsPristine();
