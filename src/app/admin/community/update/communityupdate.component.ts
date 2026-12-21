@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { AuthenticationWarningComponent } from '../../../authenticationwarning/authenticationwarning.component';
 import { SpinnerComponent } from 'src/app/shared/spinner/spinner.component';
 import { CommunityAdminService } from '../communityadmin.service';
+import { SeasonService } from "src/app/season/season.service";
 
 type PartialCommunityJson = {
     id: number;
@@ -41,6 +42,7 @@ export class CommunityUpdateComponent implements OnInit {
             name: ''
         },
     };
+    seasons: Array<Rest.SeasonJson> = [];
 
     @Input()
     set shortName(communityShortName: string) {
@@ -54,21 +56,25 @@ export class CommunityUpdateComponent implements OnInit {
     constructor(
         private router: Router,
         private route: ActivatedRoute,
-        private communityAdminService: CommunityAdminService) {
+        private communityAdminService: CommunityAdminService,
+        private seasonService: SeasonService)  {
     }
 
     ngOnInit() {
-        /*
-        this.route.params.pipe(map(params => params['id'])).subscribe((id) => {
-            this.communityUpdateService.findCommunity(id).subscribe(
-                (community: Rest.CommunityJson) => this.model = community);
-            // this.findParties(id);
-            // this.findPotentialParties(id);
-        });
-        */
+        this.seasonService.findSeasons().subscribe(
+            (seasons) => {
+                this.seasons = seasons.reverse();
+            },
+            (error) => console.error(error)
+        );
     }
 
+    selectedSeason(season: Rest.SeasonJson) {
+        this.model.season = season;
+    }
+        
     updateCommunity() {
+        console.log(this.model);
     }
 
     abort() {
