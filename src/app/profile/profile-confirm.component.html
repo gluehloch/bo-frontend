@@ -1,8 +1,10 @@
 <app-authentication-warning></app-authentication-warning>
-
 <app-spinner [enabled]="!contentReady()"/>
 
 <h1>Teilnehmer Profil</h1>
+@if (error) {
+  <div class="alert alert-danger" role="alert">{{ error }}</div>
+}
 @if (userProfile) {
   <div>
     <form #userProfileUpdateform="ngForm" name="userProfileUpdateform" novalidate>
@@ -22,7 +24,7 @@
       </div>
     </form>
   </div>
-} @else {
+} @else if (!error) {
   <i>Wird geladen...</i>
 }
 

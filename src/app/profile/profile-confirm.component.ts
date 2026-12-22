@@ -21,7 +21,7 @@ export class ProfileConfirmComponent implements OnInit {
     contentReady = signal(false);
     userProfile: Rest.UserProfileJson | undefined;
     confirmationToken: string | undefined;
-    error: any | undefined;
+    error: string | undefined;
 
     constructor(
         private router: Router,
@@ -39,7 +39,7 @@ export class ProfileConfirmComponent implements OnInit {
                 console.log('Profile: ', profile);
             },
             error: (error) => {
-                console.error('Error: ', error);
+                this.handleRequestError(error, 'Das Profil konnte nicht geladen werden. Bitte versuchen Sie es später erneut.');
             },
             complete: () => {
                 this.contentReady.set(true);
@@ -48,41 +48,53 @@ export class ProfileConfirmComponent implements OnInit {
     }
 
     confirmUpdateProfile(): void {
-        this.contentReady.set(false);
-        if (this.userProfile && this.confirmationToken) {
-            this.profileService.confirmUupdateProfile(this.userProfile.nickname, this.confirmationToken).subscribe({
-                next: (profile) => {
-                    console.log('Profile updated: ', profile);
-                    this.router.navigate(['/profile']);
-                },
-                error: (error) => {
-                    console.error('Error: ', error);
-                    this.error = error;
-                },
-                complete: () => {
-                    this.contentReady.set(true);
-                },
-            });
+        this.error = undefined;
+        if (!this.userProfile || !this.confirmationToken) {
+            this.error = 'Die E-Mail-Änderung kann nicht bestätigt werden. Der Bestätigungslink ist ungültig oder unvollständig.';
+            return;
         }
+
+        this.contentReady.set(false);
+        this.profileService.confirmUupdateProfile(this.userProfile.nickname, this.confirmationToken).subscribe({
+            next: (profile) => {
+                console.log('Profile updated: ', profile);
+                this.router.navigate(['/profile']);
+            },
+            error: (error) => {
+                this.handleRequestError(error, 'Die E-Mail-Änderung konnte nicht bestätigt werden. Bitte versuchen Sie es erneut.');
+            },
+            complete: () => {
+                this.contentReady.set(true);
+            },
+        });
     }
 
     abort(): void {
-        this.contentReady.set(false);
-        if (this.userProfile) {
-            this.profileService.abortUpdateProfile(this.userProfile?.nickname).subscribe({
-                next: (profile) => {
-                    console.log('Profile updated: ', profile);
-                    this.router.navigate(['/profile']);
-                },
-                error: (error) => { 
-                    console.error('Error: ', error);
-                    this.error = error;
-                },
-                complete: () => {             
-                    this.contentReady.set(true);
-                },
-            });
+        this.error = undefined;
+        if (!this.userProfile) {
+            this.error = 'Das Profil konnte nicht geladen werden. Bitte versuchen Sie es später erneut.';
+            return;
         }
+
+        this.contentReady.set(false);
+        this.profileService.abortUpdateProfile(this.userProfile.nickname).subscribe({
+            next: (profile) => {
+                console.log('Profile updated: ', profile);
+                this.router.navigate(['/profile']);
+            },
+            error: (error) => {
+                this.handleRequestError(error, 'Die E-Mail-Änderung konnte nicht abgebrochen werden. Bitte versuchen Sie es erneut.');
+            },
+            complete: () => {
+                this.contentReady.set(true);
+            },
+        });
+    }
+
+    private handleRequestError(error: unknown, message: string): void {
+        console.error('Request failed: ', error);
+        this.error = message;
+        this.contentReady.set(true);
     }
 
 }

@@ -1,5 +1,5 @@
 import { Component, OnInit, Signal, signal } from "@angular/core";
-import { FormsModule } from "@angular/forms";
+import { FormsModule, NgForm } from "@angular/forms";
 
 import { Router } from "@angular/router";
 
@@ -19,7 +19,7 @@ import { ModalService } from "../modal/modal.service";
 })
 export class ProfileComponent implements OnInit {
 
-    contentReady = signal(false);
+    loading = signal(true);
     newMailRequested = signal(false);
     numberOfResubmits = signal(0);
     userProfile: Rest.UserProfileJson | undefined;
@@ -33,9 +33,17 @@ export class ProfileComponent implements OnInit {
         private navigationRouterService: NavigationRouterService) {
     }
 
-    private handleError(error: any): void {
+    private handleError(error: any, form?: NgForm): void {
+        this.error = error;
         if (error.status === 403) {
             this.modalService.open('AuthenticationWarningComponent', error.status);
+        } else if (error.status === 400 && form) {
+            if (error.error.USER_MAIL_IS_NOT_VALID) {
+                const mailControl = form.controls['mail'];
+                mailControl.setErrors({...mailControl.errors});
+            }
+        } else {
+            console.error('Unhandled error: ', error);
         }
     }
     
@@ -48,18 +56,16 @@ export class ProfileComponent implements OnInit {
                 }
             },
             error: (error) => {
-                console.error('Error: ', error);
-                this.error = error;
                 this.handleError(error);
             },
             complete: () => {
-                this.contentReady.set(true);
+                this.loading.set(false);
             }
         });
     }
 
-    updateProfile(): void {
-        this.contentReady.set(false);
+    updateProfile(form: NgForm): void {
+        this.loading.set(true);
         this.error = undefined;
         if (this.userProfile) {
             this.profileService.updateProfile(this.userProfile).subscribe({
@@ -71,22 +77,23 @@ export class ProfileComponent implements OnInit {
                     }
                 },
                 error: (error) => {
-                    console.error('Error: ', error);
-                    this.error = error;
+                    this.handleError(error, form);
+                    this.loading.set(false);
                 },
                 complete: () => {
-                    this.contentReady.set(true);
+                    form.form.markAsPristine();
+                    this.loading.set(false);
                 },
             });
         }
     }
 
     abort(): void {
-        console.log('Abort');
+        this.router.navigate(['./home']);
     }
 
     submitConfirmationMail(): void {
-        this.contentReady.set(false);
+        this.loading.set(true);
         this.error = undefined;
         this.profileService.resubmitConfirmationMail(this.sessionService.getNickname()).subscribe({
             next: (userProfile) => {
@@ -98,7 +105,7 @@ export class ProfileComponent implements OnInit {
                 this.error = error;
             },
             complete: () => {
-                this.contentReady.set(true);
+                this.loading.set(false);
             }
         });
     }

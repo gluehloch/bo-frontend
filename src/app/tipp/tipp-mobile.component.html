@@ -111,7 +111,7 @@
               </div>
               <app-team-trend [team]="tipp.game.guestTeam" [limit]="5"></app-team-trend>
               <div class="team-score">
-                <input type="number" title="{{tipp.game.guestTeam.shortName}} Auswärtstore"
+                <input type="number" class="score-input" title="{{tipp.game.guestTeam.shortName}} Auswärtstore"
                   id="{{tippModelContainer.round.id}}gast{{tipp.game.id}}"
                   name="{{tippModelContainer.round.id}}gast{{tipp.game.id}}" min="0" max="15"
                   [disabled]="tipp.game.finished" [placeholder]="tipp.game.result.guestGoals"

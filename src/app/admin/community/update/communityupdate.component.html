@@ -1,15 +1,11 @@
 <app-authentication-warning></app-authentication-warning>
-
 <app-spinner [enabled]="!contentReady()"/>
 
-@if (!contentReady()) {
-  <h1>Community ... wird geladen...</h1>
-} @else {
   <h1>Community {{model.name}} {{model.year}}</h1>
-  <form name="communityUpdateForm" novalidate>
+  <form #communityUpdateForm="ngForm" name="communityUpdateForm" novalidate>
     <div class="mb-3">
-      <label for="id" class="form-label">ID</label>
-      <input disabled="true" class="form-control" id="id" name="id" [(ngModel)]="model.id" />
+      <label for="shortName" class="form-label">Kurzname</label>
+      <input disabled="true" class="form-control" id="shortName" name="shortName" [(ngModel)]="model.shortName" />
     </div>
     <div class="mb-3">
       <label for="name" class="form-label">Name</label>
@@ -20,16 +16,19 @@
       <input class="form-control" id="longName" name="longName" [(ngModel)]="model.year" />
     </div>
     <div class="mb-3">
-      <label for="shortName" class="form-label">Kurzname</label>
-      <input class="form-control" id="shortName" name="shortName" [(ngModel)]="model.shortName" />
-    </div>
-    <div class="mb-3">
       <label for="manager" class="form-label">Community Manager</label>
       <input class="form-control" id="manager" name="manager" [(ngModel)]="model.communityManager.nickname" />
     </div>
     <div class="mb-3">
       <label for="season" class="form-label">Meisterschaft</label>
-      <input class="form-control" id="season" name="season" [(ngModel)]="model.season.name" />
+      <!--
+      <input class="form-control" id="season" name="season" [(ngModel)]="model.season" />
+      -->
+      <select class="form-control" id="season" name="season" [(ngModel)]="model.season">
+        @for (season of seasons; track season; let index = $index) {
+            <option [ngValue]="season">{{season.name}} {{season.year}}</option>
+        }
+      </select>
     </div>
     <!--
     <div class="mb-3">
@@ -136,4 +135,3 @@
     (click)="updateTeamLeagueSeason()">Speichern</button>
     <hr/>
     -->
-  }

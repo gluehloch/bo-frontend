@@ -19,11 +19,12 @@ declare namespace Rest {
     }
 
     type CommunityJson = {
-        id: number;
         shortName: string;
         name: string;
         year: string;
-        communityManager: UserJson;
+        communityManager: {
+            nickname: string;
+        };
         season: SeasonJson;
     }
 
