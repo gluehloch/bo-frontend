@@ -16,7 +16,9 @@ type PartialCommunityJson = {
         nickname: string;
     },
     season: {
+        id: number;
         name: string;
+        year: string;
     }
 }
 
@@ -39,7 +41,9 @@ export class CommunityUpdateComponent implements OnInit {
             nickname: '' 
         },
         season: {
-            name: ''
+            id: 0,
+            name: '',
+            year: ''
         },
     };
     seasons: Array<Rest.SeasonJson> = [];
@@ -47,7 +51,10 @@ export class CommunityUpdateComponent implements OnInit {
     @Input()
     set shortName(communityShortName: string) {
         this.communityAdminService.findCommunity(communityShortName).subscribe(
-            (community: Rest.CommunityJson) => this.model = community,
+            (community: Rest.CommunityJson) => {
+                this.model = community;
+                this.selectCommunitySeason();
+            },
             (error) => console.error(error),
             ()  => this.contentReady.set(true)
         );
@@ -64,9 +71,25 @@ export class CommunityUpdateComponent implements OnInit {
         this.seasonService.findSeasons().subscribe(
             (seasons) => {
                 this.seasons = seasons.reverse();
+                this.selectCommunitySeason();
             },
             (error) => console.error(error)
         );
+    }
+
+    compareSeasons(season: Rest.SeasonJson, selectedSeason: Rest.SeasonJson): boolean {
+        return season?.id === selectedSeason?.id;
+    }
+
+    private selectCommunitySeason(): void {
+        if (!this.model.season || this.seasons.length === 0) {
+            return;
+        }
+
+        const selectedSeason = this.seasons.find(season => season.id === this.model.season.id);
+        if (selectedSeason) {
+            this.model.season = selectedSeason;
+        }
     }
 
     selectedSeason(season: Rest.SeasonJson) {

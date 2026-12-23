@@ -24,8 +24,9 @@
       <!--
       <input class="form-control" id="season" name="season" [(ngModel)]="model.season" />
       -->
-      <select class="form-control" id="season" name="season" [(ngModel)]="model.season">
-        @for (season of seasons; track season; let index = $index) {
+      <select class="form-control" id="season" name="season" [(ngModel)]="model.season"
+        [compareWith]="compareSeasons">
+        @for (season of seasons; track season.id) {
             <option [ngValue]="season">{{season.name}} {{season.year}}</option>
         }
       </select>
