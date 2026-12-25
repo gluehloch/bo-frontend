@@ -101,6 +101,7 @@ export class CommunityUpdateComponent implements OnInit {
     }
 
     abort() {
+        this.router.navigate(['/admin/communities']);
     }
 
     /*
