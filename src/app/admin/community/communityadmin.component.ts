@@ -8,6 +8,7 @@ import { PagerComponent } from '../../shared/pager/pager.component';
 
 import { AuthenticationWarningComponent } from '../../authenticationwarning/authenticationwarning.component';
 import { SpinnerComponent } from 'src/app/shared/spinner/spinner.component';
+import { ModalService } from 'src/app/modal/modal.service';
 
 @Component({
     selector: 'app-community-admin',
@@ -30,7 +31,8 @@ export class CommunityAdminComponent implements OnInit {
 
     constructor(
         private router: Router,
-        private communityAdminService: CommunityAdminService) {
+        private communityAdminService: CommunityAdminService,
+        private modalService: ModalService) {
 
         this.communityPage = undefined;
         this.seasons = [];
@@ -58,6 +60,9 @@ export class CommunityAdminComponent implements OnInit {
             error => {
                 console.log('Community request failed. ', error);
                 this.contentReady.set(true);
+                if (error.status === 403) {
+                    this.modalService.open('AuthenticationWarningComponent', error.status);
+                }
             },
             () => {
                 this.contentReady.set(true);

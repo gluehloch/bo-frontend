@@ -46,7 +46,19 @@ export class BetofficeRequestInterceptor implements HttpInterceptor {
                     .append('Authorization', 'Bearer undefined')
             });
         }
-        return next.handle(authReq);
+        const event =next.handle(authReq);
+        event.subscribe(
+            response => {
+                console.log('Request successful: ', response);
+            },
+            error => {
+                console.log('Request failed: ', error);
+                if (error.status === 403) {
+                    console.error("Authentication error / user authentication failed: ", error);
+                }
+            }
+        );
+        return event;
     }
 
 }

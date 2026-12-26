@@ -31,7 +31,6 @@ type PartialCommunityJson = {
 })
 export class CommunityUpdateComponent implements OnInit {
 
-    contentReady = signal(false);
     model: Rest.CommunityJson | PartialCommunityJson = {
         id: 0,
         name: '',
@@ -48,6 +47,10 @@ export class CommunityUpdateComponent implements OnInit {
     };
     seasons: Array<Rest.SeasonJson> = [];
 
+    loading = signal(true);
+    error = signal(false);
+    success = signal(false);
+
     @Input()
     set shortName(communityShortName: string) {
         this.communityAdminService.findCommunity(communityShortName).subscribe(
@@ -56,7 +59,7 @@ export class CommunityUpdateComponent implements OnInit {
                 this.selectCommunitySeason();
             },
             (error) => console.error(error),
-            ()  => this.contentReady.set(true)
+            ()  => this.loading.set(false)
         );
     }
 
@@ -101,7 +104,7 @@ export class CommunityUpdateComponent implements OnInit {
     }
 
     abort() {
-        this.router.navigate(['/admin/communities']);
+        this.router.navigate(['chiefop/community']);
     }
 
     /*

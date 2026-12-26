@@ -1,5 +1,5 @@
 <app-authentication-warning></app-authentication-warning>
-<app-spinner [enabled]="!contentReady()"/>
+<app-spinner [enabled]="loading()"/>
 
   <h1>Community {{model.name}} {{model.year}}</h1>
   <form #communityUpdateForm="ngForm" name="communityUpdateForm" novalidate>
@@ -42,7 +42,7 @@
     </div>
     -->
     <div class="d-grid gap-2">
-      <button ng-disabled="communityUpdateForm.$invalid" class="btn btn-primary" type="submit"
+      <button [disabled]="loading() || !communityUpdateForm.dirty || communityUpdateForm.invalid" class="btn btn-primary" type="submit"
       (click)="updateCommunity()">Speichern</button>
       <button class="btn btn-secondary" type="submit" (click)="abort()">Abbrechen</button>
     </div>
