@@ -1,6 +1,6 @@
 import * as _ from 'lodash';
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal, Signal, WritableSignal } from '@angular/core';
 
 import { RankingService } from './ranking.service';
 import { NavigationRouterService } from '../navigationrouter.service';
@@ -27,12 +27,12 @@ export class RankingComponent implements OnInit {
     readonly currentSeasonId = environment.currentSeasonId;
     readonly dateTimeFormat = environment.dateTimeFormat;
 
-    contentReady = false;
-    seasons: Betoffice.SeasonModel[] = [];
-    selectedSeason: Betoffice.SeasonModel | undefined;
+    contentReady = signal(false);
+    seasons: WritableSignal<Betoffice.SeasonModel[]> = signal([]);
+    selectedSeason: WritableSignal<Betoffice.SeasonModel | undefined> = signal(undefined);
 
-    ranking = new Betoffice.UserTableModel();
-    rankingRound = new Betoffice.UserTableModel();
+    ranking: WritableSignal<Betoffice.UserTableModel> = signal(new Betoffice.UserTableModel());
+    rankingRound: WritableSignal<Betoffice.UserTableModel> = signal(new Betoffice.UserTableModel());
 
     constructor(
         private seasonService: SeasonService,
@@ -66,7 +66,7 @@ export class RankingComponent implements OnInit {
     findSeasons() {
         this.seasonService.findSeasons()
                           .subscribe((seasons: Rest.SeasonJson[]) => {
-            this.seasons = seasons.sort(Sorting.compareSeason);
+            this.seasons.set(seasons.sort(Sorting.compareSeason));
             /*
             this.seasons = seasons.sort((s1, s2) => {
                 const x = s1.year.localeCompare(s2.year);
@@ -76,7 +76,7 @@ export class RankingComponent implements OnInit {
                 return - x;
             });
             */
-            this.selectedSeason = seasons[0];
+            this.selectedSeason.set(seasons[0]);
             this.calculateRanking(this.currentSeasonId);
         });
     }
@@ -85,9 +85,10 @@ export class RankingComponent implements OnInit {
         console.debug('Selected season id: ', event);
 
         const selectedSeasonId = event.target.value;
-        this.selectedSeason = this.seasons.find(season => season.id == selectedSeasonId);
-        if (this.selectedSeason) {
-            this.calculateRanking(this.selectedSeason.id);
+        const season = this.seasons().find(season => season.id == selectedSeasonId);
+        this.selectedSeason.set(season);
+        if (season) {
+            this.calculateRanking(season.id);
         }
     }
 
@@ -96,16 +97,17 @@ export class RankingComponent implements OnInit {
                            .subscribe((userTable: Rest.UserTableJson) => {
             this.calculateRoundRankingOnly(userTable);
             this.navigationRouterService.activate(NavigationRouterService.ROUTE_TEILNEHMER);
-            this.selectedSeason = this.seasons.find(season => season.id == seasonId);
+            this.selectedSeason.set(this.seasons().find(season => season.id == seasonId));
         });
     }
     
     private calculateRoundRankingOnly(userTable: Rest.UserTableJson) {
-        this.ranking = userTable;
-        this.rankingService.calculateRoundOnly(this.ranking.round.id)
+        this.ranking.set(userTable);
+        // this.ranking = userTable;
+        this.rankingService.calculateRoundOnly(this.ranking().round.id)
                            .subscribe((userTableJson: Rest.UserTableJson) => {
-            this.rankingRound = userTableJson;
-            this.contentReady = true;
+            this.rankingRound.set(userTableJson);
+            this.contentReady.set(true);
         });
     }
 
