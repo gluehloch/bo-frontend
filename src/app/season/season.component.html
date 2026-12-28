@@ -1,5 +1,5 @@
 <div>
-    <app-spinner [enabled]="loading" />
+    <app-spinner [enabled]="loading()" />
     <form name="selectSeasonAndGroup">
         <div class="mb-3">
             <label for="selectSeason" class="form-label"
@@ -12,7 +12,7 @@
                 class="form-select form-select-sm"
                 (change)="seasonSelected($event)"
             >
-                @for (season of roundtable.seasons; track season) {
+                @for (season of roundtable().seasons; track season) {
                     <option [value]="season.id">
                         {{ season.name }} {{ season.year }}
                     </option>
@@ -20,7 +20,7 @@
             </select>
         </div>
         <div class="mb-3">
-            @if (roundtable.groups.length > 1) {
+            @if (roundtable().groups.length > 1) {
                 <div>
                     <label for="selectGroup" class="form-label"
                         >Gruppe auswählen:</label
@@ -32,7 +32,7 @@
                         class="form-select form-select-sm"
                         (change)="groupSelected($event)"
                     >
-                        @for (group of roundtable.groups; track group) {
+                        @for (group of roundtable().groups; track group) {
                             <option [value]="group.id">
                                 {{ group.name }}
                             </option>
@@ -50,10 +50,10 @@
                 class="form-select form-select-sm"
                 (change)="roundSelected($event)"
             >
-                @for (round of roundtable.rounds; track round) {
+                @for (round of roundtable().rounds; track round) {
                     <option
                         [value]="round.id"
-                        [selected]="roundtable.selectedRound?.id == round.id"
+                        [selected]="roundtable().selectedRound?.id == round.id"
                     >
                         {{ round.index }}. Spieltag /
                         {{ round.dateTime | date: "dd.MM.yyyy" }}
@@ -61,7 +61,7 @@
                 }
             </select>
         </div>
-        @if (roundtable.rounds.length > 1) {
+        @if (roundtable().rounds.length > 1) {
             <div class="row mb-3">
                 <div
                     class="btn-group"
@@ -69,8 +69,8 @@
                     aria-label="Nächster Letzer"
                 >
                     @if (
-                        roundtable.selectedRound &&
-                        roundtable.selectedRound.index > 1
+                        roundtable().selectedRound &&
+                        roundtable().selectedRound!.index > 1
                     ) {
                         <button
                             type="button"
@@ -81,9 +81,9 @@
                         </button>
                     }
                     @if (
-                        roundtable.selectedRound &&
-                        roundtable.selectedRound.index <
-                            roundtable.rounds.length
+                        roundtable().selectedRound &&
+                        roundtable().selectedRound!.index <
+                            roundtable().rounds.length
                     ) {
                         <button
                             type="button"
@@ -98,11 +98,11 @@
         }
     </form>
 
-    @if (roundtable.table) {
+    @if (roundtable().table) {
         <div>
             <h1>
-                {{ roundtable.table.roundJson.seasonName }}
-                {{ roundtable.table.roundJson.seasonYear }}
+                {{ roundtable().table?.roundJson?.seasonName }}
+                {{ roundtable().table?.roundJson?.seasonYear }}
             </h1>
             <table class="table table-sm">
                 <thead>
@@ -116,7 +116,7 @@
                 </thead>
                 <tbody>
                     @for (
-                        game of roundtable.table.roundJson.games;
+                        game of roundtable().table?.roundJson?.games;
                         track game
                     ) {
                         <tr>
@@ -182,10 +182,10 @@
 
     <!-- Tabelle wird nur angezeigt, wenn wir es mit einer Liga oder einem Gruppenspiel zu tun haben. -->
     @if (
-        roundtable.table &&
-        roundtable.selectedGroup &&
-            (roundtable.selectedGroup.groupTypeEnum === "LEAGUE" ||
-                roundtable.selectedGroup.groupTypeEnum === "PRELIMINARY_ROUND")
+        roundtable().table &&
+        roundtable().selectedGroup &&
+            (roundtable().selectedGroup?.groupTypeEnum === "LEAGUE" ||
+                roundtable().selectedGroup?.groupTypeEnum === "PRELIMINARY_ROUND")
     ) {
         <div>
             <table class="table table-striped table-sm">
@@ -199,8 +199,7 @@
                 </thead>
                 <tbody>
                     @for (
-                        teamResult of roundtable.table.groupTeamTableJsons
-                            .teamResultJsons;
+                        teamResult of roundtable().table?.groupTeamTableJsons?.teamResultJsons;
                         track teamResult;
                         let i = $index
                     ) {
