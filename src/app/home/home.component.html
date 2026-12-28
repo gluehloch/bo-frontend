@@ -24,7 +24,7 @@
     </tr>
   </thead>
   <tbody>
-    @for (user of teilnehmer?.users; track user) {
+    @for (user of teilnehmer()?.users; track user) {
       <tr>
         <td scope="row">{{user.position}}</td>
         <td>{{user.nickname}}</td>

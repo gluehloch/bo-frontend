@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal, WritableSignal } from '@angular/core';
 
 import { HomeService } from './home.service';
 import { NavigationRouterService } from '../navigationrouter.service';
@@ -16,7 +16,7 @@ import { RouterLink } from '@angular/router';
 export class HomeComponent implements OnInit {
 
     currentSeasonId = environment.currentSeasonId;
-    teilnehmer: Rest.UserTableJson | undefined;
+    teilnehmer: WritableSignal<Rest.UserTableJson | undefined> = signal(undefined);
 
     constructor(
         private homeService: HomeService,
@@ -26,7 +26,7 @@ export class HomeComponent implements OnInit {
     ngOnInit() {
         this.homeService.calculate(this.currentSeasonId)
             .subscribe((userTable: Rest.UserTableJson) => {
-                this.teilnehmer = userTable;
+                this.teilnehmer.set(userTable);
                 this.navigationRouterService.activate(NavigationRouterService.ROUTE_HOME);
             });
     }
