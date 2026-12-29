@@ -5,7 +5,7 @@
     <div class="mb-3">
       <label for="selectGroup" class="form-label">Gruppe auswählen:</label>
       <select id="selectGroup" name="selectGroup" class="form-select form-select-sm" (change)="groupSelected($event)">
-        @for (group of roundtable.groups; track group) {
+        @for (group of roundtable().groups; track group) {
           <option [value]="group.id">
             {{group.name}}
           </option>
@@ -15,9 +15,9 @@
     <div class="mb-3">
       <label for="selectRound" class="form-label">Runde auswählen:</label>
       <select id="selectRound" name="selectRound" class="form-select form-select-sm" (change)="roundSelected($event)">
-        @for (round of roundtable.rounds; track round) {
+        @for (round of roundtable().rounds; track round) {
           <option [value]="round.id"
-            [selected]="roundtable.selectedRound?.id == round.id">
+            [selected]="roundtable().selectedRound?.id == round.id">
             {{round.index}}. Spieltag / {{round.dateTime | date: 'dd.MM.yyyy'}}
           </option>
         }
@@ -25,12 +25,12 @@
     </div>
     <div class="row mb-3">
       <div class="btn-group" role="group" aria-label="Nächster Letzer">
-        @if (roundtable.selectedRound && roundtable.selectedRound.index > 0) {
+        @if (roundtable().selectedRound && roundtable().selectedRound.index > 0) {
           <button type="button" class="btn btn-sm btn-secondary" (click)="last()"
             >
             <i class="bi bi-caret-left-fill"></i> Letzter</button>
           }
-          @if (roundtable.selectedRound && roundtable.selectedRound.index < roundtable.rounds.length) {
+          @if (roundtable().selectedRound && roundtable().selectedRound.index < roundtable().rounds.length) {
             <button type="button" class="btn btn-sm btn-secondary" (click)="next()"
               >Nächster
               <i class="bi bi-caret-right-fill"></i></button>
@@ -40,9 +40,9 @@
       </form>
 
       <form #updateMatchday="ngForm" name="upateMatchday">
-        @if (roundtable.table) {
+        @if (roundtable().table) {
           <div>
-            <h1>{{roundtable.table.roundJson.seasonName}} {{roundtable.table.roundJson.seasonYear}}</h1>
+            <h1>{{roundtable().table.roundJson.seasonName}} {{roundtable().table.roundJson.seasonYear}}</h1>
             <table class="table table-striped table-sm">
               <thead>
                 <tr>
@@ -59,7 +59,7 @@
                 </tr>
               </thead>
               <tbody>
-                @for (game of roundtable.table.roundJson.games; track game) {
+                @for (game of roundtable().table.roundJson.games; track game) {
                   <tr>
                     <td>
                       <button type="button" class="btn btn-primary btn-sm" (click)="updateMatch(game)">Edit</button>
@@ -124,7 +124,7 @@
                 FEHLER: Dieser Spieltag existiert nicht!
               </div>
               -->
-              @if (roundtable.table) {
+              @if (roundtable().table) {
                 <div>
                   <table class="table table-striped table-sm">
                     <thead>
@@ -137,7 +137,7 @@
                       </tr>
                     </thead>
                     <tbody>
-                      @for (teamscore of roundtable.table.groupTeamTableJsons.teamResultJsons; track teamscore) {
+                      @for (teamscore of roundtable().table.groupTeamTableJsons.teamResultJsons; track teamscore) {
                         <tr>
                           <td>{{teamscore.tablePosition}}</td>
                           <td>
