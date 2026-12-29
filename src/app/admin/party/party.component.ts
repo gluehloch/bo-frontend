@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, Signal } from '@angular/core';
+import { Component, OnInit, signal, Signal, WritableSignal } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { PartyService } from './party.service';
@@ -15,23 +15,18 @@ import { SpinnerComponent } from 'src/app/shared/spinner/spinner.component';
 export class PartyComponent implements OnInit {
 
   loading = signal(true);
-  partiesModel: Array<Rest.PartyJson>;
+  partiesModel: WritableSignal<Array<Rest.PartyJson>> = signal(new Array<Rest.PartyJson>());
 
   constructor(
       private router: Router,
       private partyService: PartyService,
       private navigationRouterService: NavigationRouterService) {
-    this.partiesModel = new Array();
-  }
-
-  private sortParties() {
-    this.partiesModel.sort((a, b) => a.nickname.localeCompare(b.nickname));
   }
 
   ngOnInit() {
     this.partyService.findParties().subscribe({
       next: (parties: Array<Rest.PartyJson>) => {
-        this.partiesModel = parties;
+        this.partiesModel.set(parties);
         this.navigationRouterService.activate(NavigationRouterService.ROUTE_ADMIN_MENU);
       },
       error: (err: any) => {
