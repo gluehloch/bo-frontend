@@ -1,6 +1,6 @@
 import * as _ from 'lodash';
 
-import { signal } from '@angular/core';
+import { signal, WritableSignal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 
 import { TippService } from './tipp.service';
@@ -25,7 +25,11 @@ class TippModel {
     private oldHomeGoals: number;
     private oldGuestGoals: number;
 
-    constructor(public exists: boolean,  public game: Rest.GameJson, public homeGoals: number, public guestGoals: number, public points: number) {
+    constructor(public exists: boolean,  
+            public game: Rest.GameJson, 
+            public homeGoals: number, 
+            public guestGoals: number, 
+            public points: number) {
         this.oldHomeGoals = homeGoals;
         this.oldGuestGoals = guestGoals;
     }
@@ -55,17 +59,23 @@ class TippModelContainer {
         this.round = new Betoffice.RoundModel();
     }
 
+    /*
     public reset() {
         this.tippModels = [];
     }
+    */
 
+    /*
     public add(model: TippModel) {
         this.tippModels.push(model);
     }
+    */
 
     /**
      * Falls ein Tipp modifiziert wurde, gilt der komplette Tipp als
      * modifiziert.
+     * 
+     * TODO Bessere Lösung über 'pristine' der Angular-Formulare.
      */
     public isModified(): boolean {
         const gm = _.find(this.tippModels, (tippModel: TippModel) => {
@@ -78,6 +88,9 @@ class TippModelContainer {
         return false;
     }
 
+    /**
+     * TODO Berechnung der Punkte aus dem Modell lösen.
+     */
     public calcPoints() {
         this.summedUpPoints = 0;
         for (const tippModel of this.tippModels) {
@@ -92,7 +105,7 @@ export abstract class TippCommonComponent /*implements OnInit*/ {
     currentSeasonId = environment.currentSeasonId;
 
     submitButtonModel: SubmitButtonModel;
-    tippModelContainer = new TippModelContainer();
+    tippModelContainer: WritableSignal<TippModelContainer> = signal(new TippModelContainer());
 
     season: Rest.SeasonJson | undefined;
     selectedRound: Rest.RoundJson | undefined;
@@ -114,11 +127,21 @@ export abstract class TippCommonComponent /*implements OnInit*/ {
 
     private checkAuthorization() {
         if (this.sessionService.isAuthorized()) {
-            this.tippModelContainer.nickname = this.sessionService.getNickname();
-            this.tippModelContainer.authenticated = true;
+            this.tippModelContainer.update(current => {
+                return Object.assign(new TippModelContainer(), {
+                    ...current,
+                    nickname: this.sessionService.getNickname(),
+                    authenticated: true,
+                });
+            });
         } else {
-            this.tippModelContainer.nickname = '';
-            this.tippModelContainer.authenticated = false;
+            this.tippModelContainer.update(current => {
+                return Object.assign(new TippModelContainer(), {
+                    ...current,
+                    nickname: '',
+                    authenticated: false,
+                });
+            });
         }
     }
 
@@ -129,7 +152,7 @@ export abstract class TippCommonComponent /*implements OnInit*/ {
 
         this.selectedRound = selectedRound;
         if (this.selectedRound) {
-            this.tippService.findTipp(this.selectedRound.id, this.tippModelContainer.nickname)
+            this.tippService.findTipp(this.selectedRound.id, this.tippModelContainer().nickname)
                 .subscribe((roundJson: Rest.RoundJson) => {
                     this.updateModel(roundJson);
                 });
@@ -139,15 +162,14 @@ export abstract class TippCommonComponent /*implements OnInit*/ {
     private updateModel(roundJson: Rest.RoundJson) {
         if (!roundJson) return;
         roundJson.games = this.sortGames(roundJson.games);
-        this.tippModelContainer.round = roundJson;
 
         // Es wird erwartet, dass das Backend nur einen Tipp zurueck gibt:
         // Der Tipp fuer den hier angemeldeten Teilnehmer. Falls er bisher
         // keinen Tipp abgegeben hat (oder nur fuer ein Spiel keinen Tipp
         // abgegeben hat), kann dieser 'null' sein.
 
-        this.tippModelContainer.reset();
-        for (const game of this.tippModelContainer.round.games) {
+        const tippModels: TippModel[] = [];
+        for (const game of roundJson.games) {
             let gameTippModel;
             if (game.tipps && game.tipps[0] && game.tipps[0].tipp) {
                 gameTippModel = new TippModel(
@@ -157,14 +179,23 @@ export abstract class TippCommonComponent /*implements OnInit*/ {
                         game.tipps[0].tipp.guestGoals,
                         game.tipps[0].points);
             } else {
-                console.log('Kein Tipp Gefunden', game);
+                console.log('Kein Tipp gefunden für:', game);
                 gameTippModel = new TippModel(false, game, 0, 0, 0);
             }
-            this.tippModelContainer.add(gameTippModel);
+            tippModels.push(gameTippModel);
         }
 
-        this.tippModelContainer.modified = false;
-        this.tippModelContainer.calcPoints();
+        this.tippModelContainer.update(current => {
+            const tmc = Object.assign(new TippModelContainer(), {
+                ...current,
+                round: roundJson,
+                tippModels: tippModels,
+                modified: false,
+            });
+            tmc.calcPoints();
+            return tmc;
+        });
+
         this.submitButtonModel.responseStatusCode = 0;
         this.selectedRound = roundJson;
     }
@@ -178,17 +209,17 @@ export abstract class TippCommonComponent /*implements OnInit*/ {
         this.checkAuthorization();
 
         // TODO: Chaining von Observables. Schwierig. Im Gegensatz zu Promises nicht so intuitiv.
-        if (this.tippModelContainer.authenticated) {
+        if (this.tippModelContainer().authenticated) {
             this.tippService.rounds(this.currentSeasonId)
                 .subscribe(seasonJson => {
                     this.season = seasonJson;
-                    this.tippService.currentRound(this.currentSeasonId, this.tippModelContainer.nickname)
+                    this.tippService.currentRound(this.currentSeasonId, this.tippModelContainer().nickname)
                         .subscribe({
                             next: (roundJson: Rest.RoundJson) => {
                                 if (roundJson) {
                                     this.updateModel(roundJson);
                                 } else {
-                                    this.tippService.findTipp(seasonJson.rounds[0].id, this.tippModelContainer.nickname)
+                                    this.tippService.findTipp(seasonJson.rounds[0].id, this.tippModelContainer().nickname)
                                         .subscribe(rr => {
                                             this.updateModel(rr);
                                         });
@@ -203,10 +234,12 @@ export abstract class TippCommonComponent /*implements OnInit*/ {
     }
 
     next() {
-        if (this.tippModelContainer.isModified()) {
-            this.tippModelContainer.modified = true;
+        if (this.tippModelContainer().isModified()) {
+            this.tippModelContainer.update(current => {
+                return Object.assign({}, current, { modified: true });
+            });
         } else {
-            this.tippService.nextRound(this.tippModelContainer.round.id, this.tippModelContainer.nickname)
+            this.tippService.nextRound(this.tippModelContainer().round.id, this.tippModelContainer().nickname)
                 .subscribe((roundJson: Rest.RoundJson) => {
                     this.updateModel(roundJson);
                 });
@@ -214,10 +247,12 @@ export abstract class TippCommonComponent /*implements OnInit*/ {
     }
 
     last() {
-        if (this.tippModelContainer.isModified()) {
-            this.tippModelContainer.modified = true;
+        if (this.tippModelContainer().isModified()) {
+            this.tippModelContainer.update(current => {
+                return Object.assign({}, current, { modified: true });
+            });
         } else {
-            this.tippService.prevRound(this.tippModelContainer.round.id, this.tippModelContainer.nickname)
+            this.tippService.prevRound(this.tippModelContainer().round.id, this.tippModelContainer().nickname)
                 .subscribe((roundJson: Rest.RoundJson) => {
                     this.updateModel(roundJson);
                 });
@@ -231,12 +266,12 @@ export abstract class TippCommonComponent /*implements OnInit*/ {
         this.submitButtonModel.progress = 33;
 
         const submitTipp = {
-            nickname: this.tippModelContainer.nickname,
-            roundId: this.tippModelContainer.round.id,
+            nickname: this.tippModelContainer().nickname,
+            roundId: this.tippModelContainer().round.id,
             submitTippGames: [] as Betoffice.SubmitTippGameModel[],
         };
 
-        this.tippModelContainer.tippModels.forEach(tippModel => {
+        this.tippModelContainer().tippModels.forEach(tippModel => {
             submitTipp.submitTippGames.push({
                 gameId: tippModel.game.id,
                 tippResult: {
