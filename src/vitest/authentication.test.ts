@@ -1,20 +1,17 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { AuthenticationComponent } from './authentication.component';
-import { AuthenticationService } from './authentication.service';
-import { NavigationRouterService } from '../navigationrouter.service';
-import { SessionService } from '../session/session.service';
-import { USERROLE } from '../user-role.enum';
+import { AuthenticationComponent } from '../app/authentication/authentication.component';
+import { AuthenticationService } from '../app/authentication/authentication.service';
+import { NavigationRouterService } from '../app/navigationrouter.service';
+import { SessionService } from '../app/session/session.service';
+import { USERROLE } from '../app/user-role.enum';
 
 describe('AuthenticationComponent', () => {
     let component: AuthenticationComponent;
     let fixture: ComponentFixture<AuthenticationComponent>;
-    let authenticationService: jasmine.SpyObj<AuthenticationService>;
-    let sessionService: jasmine.SpyObj<SessionService>;
-    let navigation: jasmine.SpyObj<NavigationRouterService>;
-    let router: jasmine.SpyObj<Router>;
 
     const token: Rest.SecurityTokenJson = {
         nickname: 'CanonicalName',
@@ -23,17 +20,46 @@ describe('AuthenticationComponent', () => {
         token: 'token'
     };
 
-    beforeEach(waitForAsync(() => {
-        authenticationService = jasmine.createSpyObj('AuthenticationService', ['login', 'logout']);
-        sessionService = jasmine.createSpyObj('SessionService', [
-            'isAuthorized', 'readCredentials', 'getUserRole', 'storeCredentials', 'clearCredentials'
-        ]);
-        navigation = jasmine.createSpyObj('NavigationRouterService', ['activate', 'login', 'logout']);
-        router = jasmine.createSpyObj('Router', ['navigateByUrl']);
-        sessionService.isAuthorized.and.returnValue(false);
-        sessionService.getUserRole.and.returnValue(USERROLE.ADMIN);
+    let authenticationService: {
+        login: ReturnType<typeof vi.fn<AuthenticationService['login']>>;
+        logout: ReturnType<typeof vi.fn<AuthenticationService['logout']>>;
+    };
+    let sessionService: {
+        isAuthorized: ReturnType<typeof vi.fn<SessionService['isAuthorized']>>;
+        readCredentials: ReturnType<typeof vi.fn<SessionService['readCredentials']>>;
+        getUserRole: ReturnType<typeof vi.fn<SessionService['getUserRole']>>;
+        storeCredentials: ReturnType<typeof vi.fn<SessionService['storeCredentials']>>;
+        clearCredentials: ReturnType<typeof vi.fn<SessionService['clearCredentials']>>;
+        redirectUrl: string | undefined;
+    };
+    let navigation: {
+        activate: ReturnType<typeof vi.fn<NavigationRouterService['activate']>>;
+        login: ReturnType<typeof vi.fn<NavigationRouterService['login']>>;
+        logout: ReturnType<typeof vi.fn<NavigationRouterService['logout']>>;
+    };
+    let router: { navigateByUrl: ReturnType<typeof vi.fn<Router['navigateByUrl']>> };
 
-        TestBed.configureTestingModule({
+    beforeEach(async () => {
+        authenticationService = {
+            login: vi.fn<AuthenticationService['login']>(),
+            logout: vi.fn<AuthenticationService['logout']>()
+        };
+        sessionService = {
+            isAuthorized: vi.fn<SessionService['isAuthorized']>().mockReturnValue(false),
+            readCredentials: vi.fn<SessionService['readCredentials']>(),
+            getUserRole: vi.fn<SessionService['getUserRole']>().mockReturnValue(USERROLE.ADMIN),
+            storeCredentials: vi.fn<SessionService['storeCredentials']>(),
+            clearCredentials: vi.fn<SessionService['clearCredentials']>(),
+            redirectUrl: undefined
+        };
+        navigation = {
+            activate: vi.fn<NavigationRouterService['activate']>(),
+            login: vi.fn<NavigationRouterService['login']>(),
+            logout: vi.fn<NavigationRouterService['logout']>()
+        };
+        router = { navigateByUrl: vi.fn<Router['navigateByUrl']>() };
+
+        await TestBed.configureTestingModule({
             imports: [AuthenticationComponent],
             providers: [
                 { provide: AuthenticationService, useValue: authenticationService },
@@ -42,7 +68,7 @@ describe('AuthenticationComponent', () => {
                 { provide: Router, useValue: router }
             ]
         }).compileComponents();
-    }));
+    });
 
     function createComponent() {
         fixture = TestBed.createComponent(AuthenticationComponent);
@@ -64,7 +90,7 @@ describe('AuthenticationComponent', () => {
     }
 
     it('submits the signal form values and displays a failed login', () => {
-        authenticationService.login.and.returnValue(of({ ...token, token: 'no_authorization' }));
+        authenticationService.login.mockReturnValue(of({ ...token, token: 'no_authorization' }));
         createComponent();
         setInput('#nickname', 'player');
         setInput('#password', 'secret');
@@ -78,11 +104,11 @@ describe('AuthenticationComponent', () => {
     });
 
     it('retains the existing ability to submit an empty password', () => {
-        authenticationService.login.and.returnValue(of({ ...token, token: 'no_authorization' }));
+        authenticationService.login.mockReturnValue(of({ ...token, token: 'no_authorization' }));
         createComponent();
         setInput('#nickname', 'player');
 
-        expect(component.loginForm.password().invalid()).toBeTrue();
+        expect(component.loginForm.password().invalid()).toBe(true);
         submit('form[name="loginform"]');
 
         expect(authenticationService.login).toHaveBeenCalledTimes(1);
@@ -90,8 +116,8 @@ describe('AuthenticationComponent', () => {
     });
 
     it('uses the returned nickname and clears the form after logout', () => {
-        authenticationService.login.and.returnValue(of(token));
-        authenticationService.logout.and.returnValue(of(token));
+        authenticationService.login.mockReturnValue(of(token));
+        authenticationService.logout.mockReturnValue(of(token));
         sessionService.redirectUrl = '/profile';
         createComponent();
         setInput('#nickname', 'player');
@@ -103,7 +129,7 @@ describe('AuthenticationComponent', () => {
         expect(router.navigateByUrl).toHaveBeenCalledWith('/profile');
         expect(fixture.nativeElement.textContent).toContain('Du bist als CanonicalName angemeldet.');
 
-        sessionService.isAuthorized.and.returnValue(true);
+        sessionService.isAuthorized.mockReturnValue(true);
         submit('form[name="logoutform"]');
         expect(authenticationService.logout).toHaveBeenCalledWith({ nickname: 'CanonicalName', token: 'token' });
         expect(component.credentials()).toEqual({ nickname: '', password: '' });
@@ -112,9 +138,9 @@ describe('AuthenticationComponent', () => {
     });
 
     it('restores a session and clears credentials when logout fails', () => {
-        sessionService.isAuthorized.and.returnValue(true);
-        sessionService.readCredentials.and.returnValue(token);
-        authenticationService.logout.and.returnValue(throwError(new Error('logout failed')));
+        sessionService.isAuthorized.mockReturnValue(true);
+        sessionService.readCredentials.mockReturnValue(token);
+        authenticationService.logout.mockReturnValue(throwError(new Error('logout failed')));
         createComponent();
         expect(fixture.nativeElement.textContent).toContain('Du bist als CanonicalName angemeldet.');
 
