@@ -25,16 +25,19 @@
     </div>
     <div class="row mb-3">
       <div class="btn-group" role="group" aria-label="Nächster Letzer">
-        @if (roundtable().selectedRound && roundtable().selectedRound.index > 0) {
-          <button type="button" class="btn btn-sm btn-secondary" (click)="last()"
-            >
-            <i class="bi bi-caret-left-fill"></i> Letzter</button>
+        @if (roundtable().selectedRound; as selectedRound) {
+          @if (selectedRound.index > 0) {
+            <button type="button" class="btn btn-sm btn-secondary" (click)="last()">
+              <i class="bi bi-caret-left-fill"></i> Letzter
+            </button>
           }
-          @if (roundtable().selectedRound && roundtable().selectedRound.index < roundtable().rounds.length) {
-            <button type="button" class="btn btn-sm btn-secondary" (click)="next()"
-              >Nächster
-              <i class="bi bi-caret-right-fill"></i></button>
-            }
+          @if (selectedRound.index < roundtable().rounds.length) {
+            <button type="button" class="btn btn-sm btn-secondary" (click)="next()">
+              Nächster
+              <i class="bi bi-caret-right-fill"></i>
+            </button>
+          }
+        }
           </div>
         </div>
       </form>

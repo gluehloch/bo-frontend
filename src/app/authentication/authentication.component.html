@@ -6,10 +6,10 @@
   </p>
   -->
 
-  <div [hidden]="authenticationModel.authenticated" class="vertical-center">
+  <div [hidden]="authenticationModel().authenticated" class="vertical-center">
     <div class="card">
       <h5 class="card-header">
-        @if (!authenticationModel.authenticated) {
+        @if (!authenticationModel().authenticated) {
           <div>Anmeldung</div>
         }
       </h5>
@@ -17,34 +17,33 @@
         <h5 class="card-title">TDKB - Tippdiekistebier</h5>
         <p class="card-text">Ein Gewinner. Eine Kiste Bier. So einfach ist das.</p>
         <hr/>
-        @if (!authenticationModel.authenticated && authenticationModel.authenticationTries > 0) {
+        @if (!authenticationModel().authenticated && authenticationModel().authenticationTries > 0) {
           <div class="alert alert-danger" role="alert">
             Der Login-Versuch ist fehlgeschlagen.
           </div>
         }
-        <form name="loginform" novalidate>
+        <form name="loginform" novalidate (submit)="$event.preventDefault(); login()">
           <div class="mb-3">
-            <input type="text" id="nickname" name="nickname" class="form-control" placeholder="Nickname"
-              aria-label="Nickname" autofocus [(ngModel)]="authenticationModel.nickname" />
+            <input type="text" id="nickname" class="form-control" placeholder="Nickname"
+              aria-label="Nickname" autofocus [formField]="loginForm.nickname" />
             </div>
             <div class="mb-3">
-              <input type="password" name="password" id="password" class="form-control" placeholder="Password"
-                required aria-label="Password" ng-class="{'has-warning': !authenticationModel.authenticated}"
-                [(ngModel)]="authenticationModel.password" />
+              <input type="password" id="password" class="form-control" placeholder="Password"
+                aria-label="Password" ng-class="{'has-warning': !authenticationModel().authenticated}"
+                [formField]="loginForm.password" />
               </div>
               <div class="d-grid gap-2">
-                <button ng-disabled="loginform.$invalid" class="btn btn-lg btn-primary btn-block" type="submit"
-                (click)="login()">Sign in</button>
+                <button ng-disabled="loginform.$invalid" class="btn btn-lg btn-primary btn-block" type="submit">Sign in</button>
               </div>
             </form>
           </div>
         </div>
       </div>
 
-      <div [hidden]="!authenticationModel.authenticated" class="vertical-center">
+      <div [hidden]="!authenticationModel().authenticated" class="vertical-center">
         <div class="card">
           <h5 class="card-header">
-            @if (authenticationModel.authenticated) {
+            @if (authenticationModel().authenticated) {
               <div>Abmeldung</div>
             }
           </h5>
@@ -52,20 +51,20 @@
             <h5 class="card-title">TDKB - Tippdiekistebier</h5>
             <p class="card-text">Ein Gewinner. Eine Kiste Bier. So einfach ist das. </p>
             <hr/>
-            @if (authenticationModel.authenticated) {
+            @if (authenticationModel().authenticated) {
               <div class="alert alert-success" role="alert">
-                Du bist als {{authenticationModel.nickname}} angemeldet.
-                Letzter erfolgreicher Login: {{authenticationModel.lastlogin | date: dateTimeFormat}}
+                Du bist als {{credentials().nickname}} angemeldet.
+                Letzter erfolgreicher Login: {{authenticationModel().lastlogin | date: dateTimeFormat}}
               </div>
             }
-            @if (authenticationModel.admin) {
+            @if (authenticationModel().admin) {
               <div class="alert alert-warning" role="alert">
                 Du bist als Administrator angemeldet.
               </div>
             }
-            <form name="logoutform" novalidate>
+            <form name="logoutform" novalidate (submit)="$event.preventDefault(); logout()">
               <div class="d-grid gap-2">
-                <button class="btn btn-lg btn-primary btn-block" type="submit" (click)="logout()">Logout</button>
+                <button class="btn btn-lg btn-primary btn-block" type="submit">Logout</button>
               </div>
             </form>
           </div>
