@@ -1,6 +1,7 @@
 import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
+import { tap } from "rxjs/operators";
 
 import { SessionService } from "../session/session.service";
 
@@ -46,19 +47,19 @@ export class BetofficeRequestInterceptor implements HttpInterceptor {
                     .append('Authorization', 'Bearer undefined')
             });
         }
-        const event =next.handle(authReq);
-        event.subscribe(
-            response => {
-                console.log('Request successful: ', response);
-            },
-            error => {
-                console.log('Request failed: ', error);
-                if (error.status === 403) {
-                    console.error("Authentication error / user authentication failed: ", error);
+        return next.handle(authReq).pipe(
+            tap({
+                next: response => {
+                    console.log('Request successful: ', response);
+                },
+                error: error => {
+                    console.log('Request failed: ', error);
+                    if (error.status === 403) {
+                        console.error("Authentication error / user authentication failed: ", error);
+                    }
                 }
-            }
+            })
         );
-        return event;
     }
 
 }

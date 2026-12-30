@@ -72,34 +72,38 @@ export class AuthenticationComponent implements OnInit {
     login() {
         const login = this.credentials();
 
-        this.authenticationModel.update((model) => ({
-            ...model,
-            authenticationTries: model.authenticationTries + 1
-        }));
-
         this.authenticationService.login(login)
-            .subscribe((securityToken: Rest.SecurityTokenJson) => {
-                if (securityToken.token === 'no_authorization') {
-                    console.log('Login was not successful');
-                    this.sessionService.clearCredentials();
-                } else {
-                    console.log('Login success!');
-                    this.sessionService.storeCredentials(securityToken);
-                    this.navigationRouterService.login();
+            .subscribe({
+                next: (securityToken: Rest.SecurityTokenJson) => {
+                    if (securityToken.token === 'no_authorization') {
+                        console.log('Login was not successful');
+                        this.sessionService.clearCredentials();
+                    } else {
+                        console.log('Login success!');
+                        this.sessionService.storeCredentials(securityToken);
+                        this.navigationRouterService.login();
 
+                        this.authenticationModel.update((model) => ({
+                            ...model,
+                            authenticated: true,
+                            token: securityToken.token,
+                            lastlogin: securityToken.loginTime,
+                            admin: (this.sessionService.getUserRole() === USERROLE.ADMIN)
+                        }));
+                        this.credentials.update((credentials) => ({ ...credentials, nickname: securityToken.nickname }));
+                        if (this.sessionService.redirectUrl) {
+                            const url = this.sessionService.redirectUrl || '';
+                            this.sessionService.redirectUrl = '';
+                            this.router.navigateByUrl(url);
+                        }
+                    }
+                },
+                error: (errorResponse) => {
+                    console.log('Login failed with error:', errorResponse);
                     this.authenticationModel.update((model) => ({
                         ...model,
-                        authenticated: true,
-                        token: securityToken.token,
-                        lastlogin: securityToken.loginTime,
-                        admin: (this.sessionService.getUserRole() === USERROLE.ADMIN)
+                        authenticationTries: model.authenticationTries + 1
                     }));
-                    this.credentials.update((credentials) => ({ ...credentials, nickname: securityToken.nickname }));
-                    if (this.sessionService.redirectUrl) {
-                        const url = this.sessionService.redirectUrl || '';
-                        this.sessionService.redirectUrl = '';
-                        this.router.navigateByUrl(url);
-                    }
                 }
             });
     }
