@@ -183,7 +183,7 @@ bootstrapApplication(AppComponent, {
                 canActivate: [AdministrationCanActivate]
             },
             {
-                path: 'chiefop/party/update/:id',
+                path: 'chiefop/party/update/:nickname',
                 component: PartyUpdateComponent,
                 canActivate: [AdministrationCanActivate]
             },

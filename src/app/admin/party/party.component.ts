@@ -39,7 +39,7 @@ export class PartyComponent implements OnInit {
   }
 
   updateParty(party: Rest.PartyJson) {
-    this.router.navigate(['./chiefop/party/update', party.id]);
+    this.router.navigate(['./chiefop/party/update', party.nickname]);
   }
 
   createParty() {
