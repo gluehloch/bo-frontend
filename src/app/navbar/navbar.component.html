@@ -27,7 +27,7 @@
       <li data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show" class="nav-item" [class.active]="navMenu.profile">
         <a class="nav-link" routerLink="/profile">Profil</a>
       </li>
-      @if (admin) {
+      @if (admin()) {
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-haspopup="true"
           aria-expanded="false" [class.active]="navMenu.adminmenu">Admin</a>
@@ -40,6 +40,6 @@
         </li>
       }
     </ul>
-    <button class="btn btn-outline-light" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show" [routerLink]="'/login'" type="submit">{{loginOrLogout}}</button>
+    <button class="btn btn-outline-light" data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show" [routerLink]="'/login'" type="submit">{{loginOrLogout()}}</button>
   </div>
 </nav>
