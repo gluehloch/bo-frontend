@@ -1,23 +1,23 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, WritableSignal } from '@angular/core';
 import { Router, ActivatedRoute, ParamMap } from '@angular/router';
 
 import { map } from 'rxjs/operators';
 
 import { PartyService } from '../party.service';
-import { FormsModule, NgForm } from '@angular/forms';
 import { SpinnerComponent } from 'src/app/shared/spinner/spinner.component';
 import { AuthenticationWarningComponent } from 'src/app/authenticationwarning/authenticationwarning.component';
+import { form, FormField, required } from '@angular/forms/signals';
 
 @Component({
     selector: 'party',
     templateUrl: './partyupdate.component.html',
     styleUrls: ['./partyupdate.component.css'],
-    imports: [FormsModule, SpinnerComponent, AuthenticationWarningComponent],
+    imports: [FormField, SpinnerComponent, AuthenticationWarningComponent],
     standalone: true,
 })
 export class PartyUpdateComponent implements OnInit {
 
-    party: Rest.PartyJson = {
+    readonly party: WritableSignal<Rest.PartyJson> = signal({
         id: 0,
         nickname: '',
         surname: '',
@@ -27,10 +27,17 @@ export class PartyUpdateComponent implements OnInit {
         password: '',
         title: '',
         emailNotificationEnabled: false,
-    };
-    loading = signal(true);
-    error = signal(false);
-    success = signal(false);
+    });
+    readonly partyForm = form(this.party, (path) => {
+        required(path.nickname);
+        required(path.surname);
+        required(path.name);
+        required(path.mail);
+    });
+
+    readonly loading = signal(true);
+    readonly error = signal(false);
+    readonly success = signal(false);
 
     constructor(
         private router: Router,
@@ -41,18 +48,20 @@ export class PartyUpdateComponent implements OnInit {
 
     ngOnInit() {
         this.route.params.pipe(map(params => params['nickname'])).subscribe((nickname) => {
-            this.partyService.findParty(id).subscribe((party: Rest.PartyJson) => {
-                this.party = party;
+            this.partyService.findParty(nickname).subscribe((party: Rest.PartyJson) => {
+                this.party.set(party);
                 this.loading.set(false);
+                console.log('Party loaded:', party);
             });
         });
     }
 
-    updateParty(form: NgForm) {
+    updateParty() {
         this.loading.set(true);
-        this.partyService.updateParty(this.party).subscribe({
-            next: partyResponse => this.party = partyResponse,
+        this.partyService.updateParty(this.party()).subscribe({
+            next: partyResponse => { this.party.update(current => ({ ...current, ...partyResponse })) },
             error: error => {
+                this.success.set(false); // error und success? Braucht man beides?
                 console.error('Request completed with an error.', { error });
                 this.loading.set(false);
                 if (error?.status === 400) {
@@ -64,7 +73,9 @@ export class PartyUpdateComponent implements OnInit {
             },
             complete: () => {
                 console.info('Request completed successfully.');
-                form.form.markAsPristine();
+                this.success.set(true);
+                // TODO Gibt es hier sowas noch?
+                // this.partyForm.form.markAsPristine();
                 this.loading.set(false);
             }
         });

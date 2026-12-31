@@ -37,6 +37,7 @@ export class AuthenticationComponent implements OnInit {
     authenticationModel: WritableSignal<AuthenticationModel> = signal(new AuthenticationModel());
     readonly credentials: WritableSignal<AuthenticationForm> = signal({ nickname: '', password: '' });
     readonly loginForm = form(this.credentials, (path) => {
+        required(path.nickname);
         required(path.password);
     });
 
