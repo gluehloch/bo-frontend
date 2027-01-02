@@ -6,7 +6,7 @@ import { map } from 'rxjs/operators';
 import { PartyService } from '../party.service';
 import { SpinnerComponent } from 'src/app/shared/spinner/spinner.component';
 import { AuthenticationWarningComponent } from 'src/app/authenticationwarning/authenticationwarning.component';
-import { form, FormField, required } from '@angular/forms/signals';
+import { disabled, form, FormField, required } from '@angular/forms/signals';
 
 @Component({
     selector: 'party',
@@ -30,6 +30,7 @@ export class PartyUpdateComponent implements OnInit {
     });
     readonly partyForm = form(this.party, (path) => {
         required(path.nickname);
+        disabled(path.nickname)
         required(path.surname);
         required(path.name);
         required(path.mail);
@@ -73,9 +74,8 @@ export class PartyUpdateComponent implements OnInit {
             },
             complete: () => {
                 console.info('Request completed successfully.');
+                this.partyForm().reset();
                 this.success.set(true);
-                // TODO Gibt es hier sowas noch?
-                // this.partyForm.form.markAsPristine();
                 this.loading.set(false);
             }
         });
