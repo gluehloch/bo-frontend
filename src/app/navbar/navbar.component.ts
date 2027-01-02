@@ -1,5 +1,5 @@
 // core/navbar.component.ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 import { NavigationRouterService } from '../navigationrouter.service';
 import { AuthenticationService } from '../authentication/authentication.service';
@@ -73,10 +73,10 @@ export class NavbarComponent {
 
     private readonly textLogin = 'Login';
     private readonly textLogout = 'Logout';
-    loginOrLogout = this.textLogin;
+    loginOrLogout = signal(this.textLogin);
 
     navMenu = new NavMenu();
-    admin = false;
+    admin = signal(false);
     user = false;
 
     constructor(
@@ -86,21 +86,21 @@ export class NavbarComponent {
 
         if (sessionService.isAuthorized()) {
             const nickname = sessionService.readCredentials().nickname;
-            this.loginOrLogout = this.textLogout + ' ' + nickname;
+            this.loginOrLogout.set(this.textLogout + ' ' + nickname);
         } else {
-            this.loginOrLogout = this.textLogin;
+            this.loginOrLogout.set(this.textLogin);
         }
-        this.admin = sessionService.getUserRole() === USERROLE.ADMIN;
+        this.admin.set(sessionService.getUserRole() === USERROLE.ADMIN);
 
         navigationRouterService.sessionSource$.subscribe(
             loginOrLogoutState => {
                 if (loginOrLogoutState === 'login') {
-                    this.loginOrLogout = this.textLogout + ' ' + sessionService.readCredentials().nickname;
-                    this.admin = sessionService.getUserRole() === USERROLE.ADMIN;
+                    this.loginOrLogout.set(this.textLogout + ' ' + sessionService.readCredentials().nickname);
+                    this.admin.set(sessionService.getUserRole() === USERROLE.ADMIN);
                     this.user = true;
                 } else if (loginOrLogoutState === 'logout') {
-                    this.loginOrLogout = this.textLogin;
-                    this.admin = false;
+                    this.loginOrLogout.set(this.textLogin);
+                    this.admin.set(false);
                     this.user = false;
                 }
             });

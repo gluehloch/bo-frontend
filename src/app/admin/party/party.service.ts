@@ -15,8 +15,8 @@ export class PartyService extends BetofficeService {
         super(http, sessionService);
     }
 
-    findParty(partyId: number): Observable<Rest.PartyJson> {
-        return this.http.get<Rest.PartyJson>(this.adminUrl + 'user/' + partyId);
+    findParty(nickname: string): Observable<Rest.PartyJson> {
+        return this.http.get<Rest.PartyJson>(this.adminUrl + 'user/' + nickname);
     }
 
     findParties(): Observable<Array<Rest.PartyJson>> {

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 
 import { SeasonService } from './season.service';
 import { NavigationRouterService } from '../navigationrouter.service';
@@ -32,19 +32,20 @@ class ExpandedGameDetail {
 })
 export class SeasonComponent implements OnInit, Processing, GamesPreprocessor {
 
-    loading = false;
-    loadingCounter = 0;
-
     dateTimeFormat = environment.dateTimeFormat;
-    roundtable: RoundtableModel;
+
+    loading = signal<boolean>(false);
+    loadingCounter = signal<number>(0);
+
+    roundtable = signal<RoundtableModel>(new RoundtableModel());
     seasonGroupRoundSelectorService: SeasonGroupRoundSelectorService;
     /** Number == game.id */
     expandedGames: Map<number, ExpandedGameDetail> = new Map<number, ExpandedGameDetail>();
 
-    constructor(private seasonService: SeasonService, private navigationRouterService: NavigationRouterService) {
-        this.roundtable = new RoundtableModel();
+    constructor(
+            private seasonService: SeasonService, 
+            private navigationRouterService: NavigationRouterService) {
         this.seasonGroupRoundSelectorService = new SeasonGroupRoundSelectorService(this, this.seasonService, this.roundtable, this);
-        // this.seasonService = inject(SeasonService);
     }
 
     ngOnInit() {
@@ -60,14 +61,14 @@ export class SeasonComponent implements OnInit, Processing, GamesPreprocessor {
     }
 
     private addLoading() {
-        this.loadingCounter++;
-        this.loading = true;
+        this.loadingCounter.set(this.loadingCounter() + 1);
+        this.loading.set(true);
     }
 
     private removeLoading() {
-        this.loadingCounter--;
-        if (this.loadingCounter <= 0) {
-            this.loading = false;
+        this.loadingCounter.set(this.loadingCounter() - 1);
+        if (this.loadingCounter() <= 0) {
+            this.loading.set(false);
         }
     }
 

@@ -1,7 +1,7 @@
 <div>
   <app-spinner [enabled]="!contentReady" />
   <div class="row mb-3">
-    @if (!tippModelContainer.authenticated) {
+    @if (!tippModelContainer().authenticated) {
     <div class="col">
       <div class="form-group">
         <p class="alert alert-warning">
@@ -13,7 +13,7 @@
     }
   </div>
   <div class="row mb-3">
-    @if (tippModelContainer.authenticated && !tippModelContainer.round) {
+    @if (tippModelContainer().authenticated && !tippModelContainer().round) {
     <div class="col">
       <div class="alert alert-info" role="alert">Zur Zeit gibt es keinen Spieltag zu tippen.</div>
       <div>
@@ -36,21 +36,21 @@
     </form>
   </div>
 
-  @if (tippModelContainer.authenticated && tippModelContainer.round) {
+  @if (tippModelContainer().authenticated && tippModelContainer().round) {
   <div>
-    <h2 style="text-align: center;">{{tippModelContainer.round.seasonName}} {{tippModelContainer.round.seasonYear}}</h2>
+    <h2 style="text-align: center;">{{tippModelContainer().round.seasonName}} {{tippModelContainer().round.seasonYear}}</h2>
     <h3 style="text-align: center;">
-      {{tippModelContainer.round.index}}. Spieltag /
-      {{tippModelContainer.round.dateTime | date: 'dd.MM.yyyy'}}
+      {{tippModelContainer().round.index}}. Spieltag /
+      {{tippModelContainer().round.dateTime | date: 'dd.MM.yyyy'}}
     </h3>
     <form name="tippform" novalidate>
       <div class="row mb-2">
         <div class="btn-group" role="group" aria-label="Nächster Letzer">
-          @if (tippModelContainer.round.index > 1) {
+          @if (tippModelContainer().round.index > 1) {
           <button type="button" class="btn btn-sm btn-secondary" (click)="last()">
             <i class="bi bi-caret-left-fill"></i> Letzter</button>
           }
-          @if (!tippModelContainer.round.lastRound) {
+          @if (!tippModelContainer().round.lastRound) {
           <button type="button" class="btn btn-sm btn-secondary" (click)="next()">Nächster <i
               class="bi bi-caret-right-fill"></i></button>
           }
@@ -59,11 +59,11 @@
       <div class="row">
         <div class="col">
           <div class="alert alert-primary" role="alert" style="text-align: center">
-            <i class="bi bi-trophy"></i> Punktzahl Spieltag: <b>{{tippModelContainer.summedUpPoints}}</b>
+            <i class="bi bi-trophy"></i> Punktzahl Spieltag: <b>{{tippModelContainer().summedUpPoints}}</b>
           </div>
         </div>
       </div>
-      @for (tipp of tippModelContainer.tippModels; track tipp; let index = $index) {
+      @for (tipp of tippModelContainer().tippModels; track tipp; let index = $index) {
       <div class="game-block">
         <div class="row">
           @if (index === 0) {
@@ -71,7 +71,7 @@
             <small class="text-muted">{{tipp.game.dateTime | date: dateTimeFormat}}</small>
           </div>
           }
-          @if (index > 0 && (tippModelContainer.tippModels[index].game.dateTime !== tippModelContainer.tippModels[index
+          @if (index > 0 && (tippModelContainer().tippModels[index].game.dateTime !== tippModelContainer().tippModels[index
           - 1].game.dateTime)) {
           <div class="col">
             <small class="text-muted">{{tipp.game.dateTime | date: dateTimeFormat}}</small>
@@ -97,14 +97,14 @@
             @if (!tipp.game.finished) {
             <div class="d-flex gap-1 justify-content-center">
               <input class="form-control form-control-sm input-goals-home"
-                id="{{tippModelContainer.round.id}}heim{{tipp.game.id}}"
-                name="{{tippModelContainer.round.id}}heim{{tipp.game.id}}" max="15" min="0" type="number"
+                id="{{tippModelContainer().round.id}}heim{{tipp.game.id}}"
+                name="{{tippModelContainer().round.id}}heim{{tipp.game.id}}" max="15" min="0" type="number"
                 [disabled]="tipp.game.finished" placeholder="0"
                 [attr.aria-label]="tipp.game.homeTeam.shortName + ' Tore'"
                 [(ngModel)]="tipp.homeGoals" />
               <input class="form-control form-control-sm input-goals-guest"
-                id="{{tippModelContainer.round.id}}gast{{tipp.game.id}}"
-                name="{{tippModelContainer.round.id}}gast{{tipp.game.id}}" max="15" min="0" type="number"
+                id="{{tippModelContainer().round.id}}gast{{tipp.game.id}}"
+                name="{{tippModelContainer().round.id}}gast{{tipp.game.id}}" max="15" min="0" type="number"
                 [disabled]="tipp.game.finished" placeholder="0"
                 [attr.aria-label]="tipp.game.guestTeam.shortName + ' Tore'"
                 [(ngModel)]="tipp.guestGoals" />
@@ -142,7 +142,7 @@
       </div>
       }
       <hr />
-      @if (tippModelContainer.modified) {
+      @if (tippModelContainer().modified) {
       <div class="row" role="alert" style="text-align: center">
         <div class="col">
           <div class="alert alert-warning">
@@ -173,7 +173,7 @@
       <div class="row mb-3">
         <div class="col-12">
           <div class="d-grid gap-5">
-            @if (tippModelContainer.authenticated && tippModelContainer.round.tippable) {
+            @if (tippModelContainer().authenticated && tippModelContainer().round.tippable) {
             <button class="btn btn-primary btn-lg" type="button" (click)="submitTipp()">Tipp</button>
             }
           </div>
@@ -181,11 +181,11 @@
       </div>
       <div class="row mb-3">
         <div class="btn-group" role="group" aria-label="Nächster Letzer">
-          @if (tippModelContainer.round.index > 1) {
+          @if (tippModelContainer().round.index > 1) {
           <button type="button" class="btn btn-sm btn-secondary" (click)="last()">
             <i class="bi bi-caret-left-fill"></i> Letzter</button>
           }
-          @if (!tippModelContainer.round.lastRound) {
+          @if (!tippModelContainer().round.lastRound) {
           <button type="button" class="btn btn-sm btn-secondary" (click)="next()">Nächster <i
               class="bi bi-caret-right-fill"></i></button>
           }

@@ -2,7 +2,7 @@
   <app-spinner [enabled]="!contentReady" />
 
   <!-- Authentication Warning -->
-  @if (!tippModelContainer.authenticated) {
+  @if (!tippModelContainer().authenticated) {
   <div class="auth-warning">
     <div class="alert alert-warning">
       <i class="bi bi-exclamation-triangle"></i>
@@ -13,7 +13,7 @@
   }
 
   <!-- No Round Available -->
-  @if (tippModelContainer.authenticated && !tippModelContainer.round) {
+  @if (tippModelContainer().authenticated && !tippModelContainer().round) {
   <div class="no-round">
     <div class="alert alert-info">
       <i class="bi bi-info-circle"></i>
@@ -24,7 +24,7 @@
   }
 
   <!-- Round Selection -->
-  @if (tippModelContainer.authenticated) {
+  @if (tippModelContainer().authenticated) {
   <div class="round-selector">
     <label for="selectRound" class="form-label">
       <i class="bi bi-calendar3"></i> Runde auswählen:
@@ -41,22 +41,22 @@
   }
 
   <!-- Main Tipp Section -->
-  @if (tippModelContainer.authenticated && tippModelContainer.round) {
+  @if (tippModelContainer().authenticated && tippModelContainer().round) {
   <div class="tipp-section">
     <!-- Round Header -->
     <div class="round-header">
-      <h2>{{tippModelContainer.round.seasonName}} {{tippModelContainer.round.seasonYear}}</h2>
-      <h3>{{tippModelContainer.round.index}}. Spieltag</h3>
+      <h2>{{tippModelContainer().round.seasonName}} {{tippModelContainer().round.seasonYear}}</h2>
+      <h3>{{tippModelContainer().round.index}}. Spieltag</h3>
       <div class="round-date">
         <i class="bi bi-calendar-event"></i>
-        {{tippModelContainer.round.dateTime | date: 'dd.MM.yyyy'}}
+        {{tippModelContainer().round.dateTime | date: 'dd.MM.yyyy'}}
       </div>
     </div>
     <!-- Games Form -->
     <form id="tippform" name="tippform" novalidate>
       <!-- Game Cards -->
       <div class="games-container">
-        @for (tipp of tippModelContainer.tippModels; track tipp; let i = $index) {
+        @for (tipp of tippModelContainer().tippModels; track tipp; let i = $index) {
         <div class="game-card" [class.finished]="tipp.game.finished">
           <!-- Game Header -->
           <div class="game-header">
@@ -82,8 +82,8 @@
               </div>
               <app-team-trend [team]="tipp.game.homeTeam" [limit]="5"></app-team-trend>
               <div class="team-score">
-                <input type="number" class="score-input" id="{{tippModelContainer.round.id}}heim{{tipp.game.id}}"
-                  name="{{tippModelContainer.round.id}}heim{{tipp.game.id}}" min="0" max="15"
+                <input type="number" class="score-input" id="{{tippModelContainer().round.id}}heim{{tipp.game.id}}"
+                  name="{{tippModelContainer().round.id}}heim{{tipp.game.id}}" min="0" max="15"
                   [disabled]="tipp.game.finished" title="{{tipp.game.homeTeam.shortName}} Heimtore"
                   [placeholder]="tipp.game.result.homeGoals"
                   [(ngModel)]="tipp.homeGoals">
@@ -112,8 +112,8 @@
               <app-team-trend [team]="tipp.game.guestTeam" [limit]="5"></app-team-trend>
               <div class="team-score">
                 <input type="number" class="score-input" title="{{tipp.game.guestTeam.shortName}} Auswärtstore"
-                  id="{{tippModelContainer.round.id}}gast{{tipp.game.id}}"
-                  name="{{tippModelContainer.round.id}}gast{{tipp.game.id}}" min="0" max="15"
+                  id="{{tippModelContainer().round.id}}gast{{tipp.game.id}}"
+                  name="{{tippModelContainer().round.id}}gast{{tipp.game.id}}" min="0" max="15"
                   [disabled]="tipp.game.finished" [placeholder]="tipp.game.result.guestGoals"
                   [(ngModel)]="tipp.guestGoals">
                   <!-- aria-label="{{tipp.game.guestTeam.shortName}} Auswärtstore" class="score-input" -->
@@ -139,11 +139,11 @@
       <div class="summary-section">
         <div class="total-points">
           <i class="bi bi-trophy"></i>
-          Punktzahl Spieltag: <strong>{{tippModelContainer.summedUpPoints}}</strong>
+          Punktzahl Spieltag: <strong>{{tippModelContainer().summedUpPoints}}</strong>
         </div>
       </div>
       <!-- Status Messages -->
-      @if (tippModelContainer.modified) {
+      @if (tippModelContainer().modified) {
       <div class="status-message warning">
         <i class="bi bi-exclamation-triangle"></i>
         <strong>ACHTUNG:</strong> Deine Änderungen sind noch nicht gespeichert!
@@ -165,7 +165,7 @@
       <!-- Action Buttons -->
       <div class="action-buttons">
         <!-- Submit Button -->
-        @if (tippModelContainer.authenticated && tippModelContainer.round.tippable) {
+        @if (tippModelContainer().authenticated && tippModelContainer().round.tippable) {
         <div class="submit-section">
           <button type="button" class="btn btn-primary btn-lg submit-btn" (click)="submitTipp()"
             [disabled]="submitButtonModel.pressed">
@@ -181,12 +181,12 @@
         }
         <!-- Navigation Buttons -->
         <div class="navigation-buttons">
-          @if (tippModelContainer.round.index > 1) {
+          @if (tippModelContainer().round.index > 1) {
           <button type="button" class="btn btn-outline-secondary nav-btn" (click)="last()">
             <i class="bi bi-chevron-left"></i> Vorheriger
           </button>
           }
-          @if (!tippModelContainer.round.lastRound) {
+          @if (!tippModelContainer().round.lastRound) {
           <button type="button" class="btn btn-outline-secondary nav-btn" (click)="next()">
             Nächster <i class="bi bi-chevron-right"></i>
           </button>

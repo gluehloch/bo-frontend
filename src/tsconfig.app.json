@@ -13,8 +13,8 @@
       "strictNullChecks": true
     },
     "exclude": [
-        "src/test.ts",
-        "**/*.spec.ts"
+        "**/*.spec.ts",
+        "**/*.test.ts"
     ]
 }
   

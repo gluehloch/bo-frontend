@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal, WritableSignal } from '@angular/core';
 import { Router, ActivatedRoute, ParamMap } from '@angular/router';
 import { map } from 'rxjs/operators';
 
@@ -19,15 +19,13 @@ import { AuthenticationWarningComponent } from '../authenticationwarning/authent
 })
 export class SeasonManagerComponent implements OnInit {
 
-    seasons: Array<Rest.SeasonJson>;
+    seasons: WritableSignal<Array<Rest.SeasonJson>> = signal(new Array<Rest.SeasonJson>());
 
     constructor(
         private router: Router,
         private route: ActivatedRoute,
         private seasonManagerService: SeasonManagerService,
         private navigationRouterService: NavigationRouterService) {
-
-        this.seasons = new Array<Rest.SeasonJson>();
   }
 
     ngOnInit(): void {
@@ -35,7 +33,7 @@ export class SeasonManagerComponent implements OnInit {
         this.seasonManagerService.findSeasons().subscribe(
             (seasons: Array<Rest.SeasonJson>) => {
                 this.navigationRouterService.activate(NavigationRouterService.ROUTE_ADMIN_MENU);
-                this.seasons = seasons.sort(Sorting.compareSeason);
+                this.seasons.set(seasons.sort(Sorting.compareSeason));
             }
         );
     }

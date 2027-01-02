@@ -1,0 +1,313 @@
+{
+  "planHash": "93f685cca8248444f324d2693f6af3991c1db73c0ab225ad76e6074dbcbc9ef4",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-30T12:59:14.6654718Z",
+  "retryCount": 1,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E betoffice@1.6.5 build\r\n\u003E ng build\r\n\r\n\u001B[33m\u003E\u001B[39m Building...\r\n\u001B[32m\u221A\u001B[39m Building...\r\n\u001B[1mInitial chunk files\u001B[22m\u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m        \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\r\n\u001B[32mmain.js\u001B[39m            \u001B[2m | \u001B[22m\u001B[2mmain\u001B[22m         \u001B[2m | \u001B[22m  \u001B[36m2.77 MB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mpolyfills.js\u001B[39m       \u001B[2m | \u001B[22m\u001B[2mpolyfills\u001B[22m    \u001B[2m | \u001B[22m  \u001B[36m1.02 MB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mstyles.css\u001B[39m         \u001B[2m | \u001B[22m\u001B[2mstyles\u001B[22m       \u001B[2m | \u001B[22m\u001B[36m380.21 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mscripts.js\u001B[39m         \u001B[2m | \u001B[22m\u001B[2mscripts\u001B[22m      \u001B[2m | \u001B[22m\u001B[36m180.79 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\r\n\u001B[1m \u001B[22m                  \u001B[2m | \u001B[22m\u001B[1mInitial total\u001B[22m\u001B[2m | \u001B[22m  \u001B[1m4.36 MB\u001B[22m\r\n\r\nApplication bundle generation complete. [2.267 seconds] - 2026-12-30T12:58:31.705Z\r\n\r\nOutput location: C:\\development\\projects\\betoffice\\web\\.worktree\\angular-update\\dist\\angularapp\r\n\r\n",
+        "durationMs": 3893
+      },
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E betoffice@1.6.5 build-release\r\n\u003E ng build --configuration=production\r\n\r\n\u001B[33m\u003E\u001B[39m Building...\r\n\u001B[32m\u221A\u001B[39m Building...\r\n\u001B[1mInitial chunk files\u001B[22m  \u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m        \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\u001B[2m | \u001B[22m\u001B[1mEstimated transfer size\u001B[22m\r\n\u001B[32mmain-LZB7HJT3.js\u001B[39m     \u001B[2m | \u001B[22m\u001B[2mmain\u001B[22m         \u001B[2m | \u001B[22m\u001B[36m847.29 kB\u001B[39m\u001B[2m | \u001B[22m              \u001B[36m205.59 kB\u001B[39m\r\n\u001B[32mstyles-OBKM3XA7.css\u001B[39m  \u001B[2m | \u001B[22m\u001B[2mstyles\u001B[22m       \u001B[2m | \u001B[22m\u001B[36m315.14 kB\u001B[39m\u001B[2m | \u001B[22m               \u001B[36m32.88 kB\u001B[39m\r\n\u001B[32mscripts-CBACIFKU.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2mscripts\u001B[22m      \u001B[2m | \u001B[22m \u001B[36m82.12 kB\u001B[39m\u001B[2m | \u001B[22m               \u001B[36m22.19 kB\u001B[39m\r\n\u001B[32mpolyfills-EZ4WMEN6.js\u001B[39m\u001B[2m | \u001B[22m\u001B[2mpolyfills\u001B[22m    \u001B[2m | \u001B[22m \u001B[36m36.59 kB\u001B[39m\u001B[2m | \u001B[22m               \u001B[36m11.88 kB\u001B[39m\r\n\r\n\u001B[1m \u001B[22m                    \u001B[2m | \u001B[22m\u001B[1mInitial total\u001B[22m\u001B[2m | \u001B[22m  \u001B[1m1.28 MB\u001B[22m\u001B[2m | \u001B[22m              \u001B[1m272.55 kB\u001B[22m\r\n\r\nApplication bundle generation complete. [6.570 seconds] - 2026-12-30T12:58:39.973Z\r\n\r\n\u001B[1m\u001B[33m\u001B[33m\u25B2 \u001B[43;33m[\u001B[43;30mWARNING\u001B[43;33m]\u001B[0m \u001B[1mModule \u0027lodash\u0027 used by \u0027src/app/seasonmanager/updatematchday/updatematchday.component.ts\u0027 is not ESM\u001B[0m\r\n\r\n  CommonJS or AMD dependencies can cause optimization bailouts.\r\n  For more information see: \u001B[4mhttps://angular.dev/tools/cli/build#configuring-commonjs-dependencies\u001B[0m\r\n\r\n\r\n\u001B[33m\u25B2 \u001B[43;33m[\u001B[43;30mWARNING\u001B[43;33m]\u001B[0m \u001B[1mModule \u0027moment\u0027 used by \u0027src/app/research/research.component.ts\u0027 is not ESM\u001B[0m\r\n\r\n  CommonJS or AMD dependencies can cause optimization bailouts.\r\n  For more information see: \u001B[4mhttps://angular.dev/tools/cli/build#configuring-commonjs-dependencies\u001B[0m\r\n\r\n\u001B[39m\u001B[22m\r\nOutput location: C:\\development\\projects\\betoffice\\web\\.worktree\\angular-update\\dist\\angularapp\r\n\r\n",
+        "durationMs": 8319
+      },
+      {
+        "name": "typecheck",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": false,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 2,
+        "outputSample": "\r\n\u003E betoffice@1.6.5 check-types\r\n\u003E tsc --noEmit\r\n\r\ne2e/app.e2e-spec.ts(12,45): error TS2345: Argument of type \u0027string\u0027 is not assignable to parameter of type \u0027Expected\u003CPromise\u003Cstring\u003E\u003E\u0027.\r\n",
+        "durationMs": 7279
+      },
+      {
+        "name": "lint",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": false,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 1,
+        "outputSample": "\r\n\u003E betoffice@1.6.5 lint\r\n\u003E ng lint\r\n\r\n\r\nLinting \u0022angularapp\u0022...\r\n\r\nC:\\development\\projects\\betoffice\\web\\.worktree\\angular-update\\src\\app\\admin\\community\\communityadmin.component.ts\r\n  30:14  error  Array type using \u0027Array\u003CRest.SeasonJson\u003E\u0027 is forbidden. Use \u0027Rest.SeasonJson[]\u0027 instead                                                                                 @typescript-eslint/array-type\r\n  33:9   error  Prefer using the inject() function over constructor parameter injection. Use Angular\u0027s migration schematic to automatically refactor: ng generate @angular/core:inject  @angular-eslint/prefer-inject\r\n  34:9   error  Prefer using the inject() function over constructor parameter injection. Use Angular\u0027s migration schematic to automatically refactor: ng generate @angular/core:inject  @angular-eslint/prefer-inject\r\n  35:9   error  Prefer using the inject() function over constructor parameter injection. Use Angular\u0027s migration schematic to automatically refactor: ng generate @angular/core:inject  @angular-eslint/prefer-inject\r\n\r\nC:\\development\\projects\\betoffice\\web\\.worktree\\angular-update\\src\\app\\admin\\community\\communityadmin.service.ts\r\n   2:22  error  \u0027HttpParams\u0027 is defined but never used                                                                                                                                  @typescript-eslint/no-unused-vars\r\n   2:34  error  \u0027HttpResponse\u0027 is defined but never used                                                                                                                                @typescript-eslint/no-unused-vars\r\n  12:17  error  Prefer using the inject() function over constructor parameter injection. Use Angular\u0027s migration schematic to automatically refactor: ng generate @angular/core:inject  @angular-eslint/prefer-inject\r\n  12:35  error  Prefer using the inject() function over constructor parameter injection. Use Angular\u0027s migration schematic to automatically refactor: ng generate @angular/core:inject  @angular-eslint/prefer-inject\r\n  37:47  error  Array type using \u0027Array\u003CRest.SeasonMemberJson\u003E\u0027 is forbidden. Use \u0027Rest.SeasonMemberJson[]\u0027 instead                                                                     @typescript-eslint/array-type\r\n  38:30  error  Array type using \u0027Array\u003CRest.SeasonMemberJson\u003E\u0027 is forbidden. Use \u0027Rest.SeasonMemberJson[]\u0027 instead                                                                     @typescript-eslint/array-type\r\n  41:56  error  Array type using \u0027Array\u003CRest.SeasonMemberJson\u003E\u0027 is forbidden. Use \u0027Rest.SeasonMemberJson[]\u0027 instead                                                                     @typescript-eslint/array-type\r\n  42:30  error  Array type using \u0027Array\u003CRest.SeasonMemberJson\u003E\u0027 is forbidden. Use \u0027Rest.SeasonMemberJson[]\u0027 instead                                                                     @typescript-eslint/array-type\r\n  46:47  error  Array type using \u0027Array\u003CRest.SeasonMemberJson\u003E\u0027 is forbidden. Use \u0027Rest.SeasonMemberJson[]\u0027 instead                                                                     @typescript-eslint/array-type\r\n  46:89  error  Array type using \u0027Array\u003CRest.SeasonMemberJson\u003E\u0027 is forbidden. Use \u0027Rest.SeasonMemberJson[]\u0027 instead                                                                     @typescript-eslint/array-type\r\n  47:31  error  Array type using \u0027Array\u003CRest.SeasonMemberJson\u003E\u0027 is forbidden. Use \u0027Rest.SeasonMemberJson[]\u0027 instead                                                                     @typescript-eslint/array-type\r\n  51:50  error  Array type using \u0027Array\u003CRest.SeasonMemberJson\u003E\u0027 is forbidden. Use \u0027Rest.SeasonMemberJson[]\u0027 instead                                                                     @typescript-eslint/array-type\r\n  51:92  error  Array type using \u0027Array\u003CRest.SeasonMemberJson\u003E\u0027 is forbidden. Use \u0027Rest.SeasonMemberJson[]\u0027 instead                                                                     @typescript-eslint/array-type\r\n  52:31  error  Array type using \u0027Array\u003CRest.SeasonMemberJson\u003E\u0027 is forbidden. Use \u0027Rest.SeasonMemberJson[]\u0027 instead                  \n\u2026[truncated]",
+        "durationMs": 3790
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E betoffice@1.6.5 test\r\n\u003E ng test --watch=false --coverage\r\n\r\nUsing Vitest configuration file: C:\\development\\projects\\betoffice\\web\\.worktree\\angular-update\\vitest.config.ts\r\n\u001B[33m\u003E\u001B[39m Building...\r\n\u001B[32m\u221A\u001B[39m Building...\r\n\u001B[1mInitial chunk files\u001B[22m          \u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m                     \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\r\n\u001B[32mpolyfills.js\u001B[39m                 \u001B[2m | \u001B[22m\u001B[2mpolyfills\u001B[22m                 \u001B[2m | \u001B[22m  \u001B[36m1.02 MB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mstyles.css\u001B[39m                   \u001B[2m | \u001B[22m\u001B[2mstyles\u001B[22m                    \u001B[2m | \u001B[22m\u001B[36m380.17 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mscripts.js\u001B[39m                   \u001B[2m | \u001B[22m\u001B[2mscripts\u001B[22m                   \u001B[2m | \u001B[22m\u001B[36m180.79 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mspec-vitest-authentication.js\u001B[39m\u001B[2m | \u001B[22m\u001B[2mspec-vitest-authentication\u001B[22m\u001B[2m | \u001B[22m \u001B[36m21.98 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mchunk-HHQ7GY6W.js\u001B[39m            \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                         \u001B[2m | \u001B[22m  \u001B[36m9.13 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mchunk-M65JKFVJ.js\u001B[39m            \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                         \u001B[2m | \u001B[22m  \u001B[36m5.80 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mspec-vitest-services.js\u001B[39m      \u001B[2m | \u001B[22m\u001B[2mspec-vitest-services\u001B[22m      \u001B[2m | \u001B[22m  \u001B[36m1.61 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32minit-testbed.js\u001B[39m              \u001B[2m | \u001B[22m\u001B[2minit-testbed\u001B[22m              \u001B[2m | \u001B[22m  \u001B[36m1.21 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mvitest-mock-patch.js\u001B[39m         \u001B[2m | \u001B[22m\u001B[2mvitest-mock-patch\u001B[22m         \u001B[2m | \u001B[22m\u001B[36m974 bytes\u001B[39m\u001B[2m | \u001B[22m\r\n\r\n\u001B[1m \u001B[22m                            \u001B[2m | \u001B[22m\u001B[1mInitial total\u001B[22m             \u001B[2m | \u001B[22m  \u001B[1m1.62 MB\u001B[22m\r\n\r\nApplication bundle generation complete. [1.890 seconds] - 2026-12-30T12:58:54.512Z\r\n\r\n\r\n\u001B[1m\u001B[30m\u001B[46m RUN \u001B[49m\u001B[39m\u001B[22m \u001B[36mv4.1.12 \u001B[39m\u001B[90mC:/development/projects/betoffice/web/.worktree/angular-update\u001B[39m\r\n      \u001B[2mCoverage enabled with \u001B[22m\u001B[33mistanbul\u001B[39m\r\n\r\n\r\n\u001B[2m Test Files \u001B[22m \u001B[1m\u001B[32m2 passed\u001B[39m\u001B[22m\u001B[90m (2)\u001B[39m\r\n\u001B[2m      Tests \u001B[22m \u001B[1m\u001B[32m6 passed\u001B[39m\u001B[22m\u001B[90m (6)\u001B[39m\r\n\u001B[2m   Start at \u001B[22m 13:58:55\r\n\u001B[2m   Duration \u001B[22m 5.01s\u001B[2m (transform 5.31s, setup 6.42s, import 863ms, tests 206ms, environment 1.57s)\u001B[22m\r\n\r\n",
+        "durationMs": 9055
+      },
+      {
+        "name": "tests-without-coverage",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E betoffice@1.6.5 test\r\n\u003E ng test --watch=false\r\n\r\nUsing Vitest configuration file: C:\\development\\projects\\betoffice\\web\\.worktree\\angular-update\\vitest.config.ts\r\n\u001B[33m\u003E\u001B[39m Building...\r\n\u001B[32m\u221A\u001B[39m Building...\r\n\u001B[1mInitial chunk files\u001B[22m          \u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m                     \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\r\n\u001B[32mpolyfills.js\u001B[39m                 \u001B[2m | \u001B[22m\u001B[2mpolyfills\u001B[22m                 \u001B[2m | \u001B[22m  \u001B[36m1.02 MB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mstyles.css\u001B[39m                   \u001B[2m | \u001B[22m\u001B[2mstyles\u001B[22m                    \u001B[2m | \u001B[22m\u001B[36m380.17 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mscripts.js\u001B[39m                   \u001B[2m | \u001B[22m\u001B[2mscripts\u001B[22m                   \u001B[2m | \u001B[22m\u001B[36m180.79 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mspec-vitest-authentication.js\u001B[39m\u001B[2m | \u001B[22m\u001B[2mspec-vitest-authentication\u001B[22m\u001B[2m | \u001B[22m \u001B[36m21.98 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mchunk-HHQ7GY6W.js\u001B[39m            \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                         \u001B[2m | \u001B[22m  \u001B[36m9.13 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mchunk-M65JKFVJ.js\u001B[39m            \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                         \u001B[2m | \u001B[22m  \u001B[36m5.80 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mspec-vitest-services.js\u001B[39m      \u001B[2m | \u001B[22m\u001B[2mspec-vitest-services\u001B[22m      \u001B[2m | \u001B[22m  \u001B[36m1.61 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32minit-testbed.js\u001B[39m              \u001B[2m | \u001B[22m\u001B[2minit-testbed\u001B[22m              \u001B[2m | \u001B[22m  \u001B[36m1.21 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mvitest-mock-patch.js\u001B[39m         \u001B[2m | \u001B[22m\u001B[2mvitest-mock-patch\u001B[22m         \u001B[2m | \u001B[22m\u001B[36m974 bytes\u001B[39m\u001B[2m | \u001B[22m\r\n\r\n\u001B[1m \u001B[22m                            \u001B[2m | \u001B[22m\u001B[1mInitial total\u001B[22m             \u001B[2m | \u001B[22m  \u001B[1m1.62 MB\u001B[22m\r\n\r\nApplication bundle generation complete. [1.771 seconds] - 2026-12-30T12:59:03.433Z\r\n\r\n\r\n\u001B[1m\u001B[30m\u001B[46m RUN \u001B[49m\u001B[39m\u001B[22m \u001B[36mv4.1.12 \u001B[39m\u001B[90mC:/development/projects/betoffice/web/.worktree/angular-update\u001B[39m\r\n\r\n\r\n\u001B[2m Test Files \u001B[22m \u001B[1m\u001B[32m2 passed\u001B[39m\u001B[22m\u001B[90m (2)\u001B[39m\r\n\u001B[2m      Tests \u001B[22m \u001B[1m\u001B[32m6 passed\u001B[39m\u001B[22m\u001B[90m (6)\u001B[39m\r\n\u001B[2m   Start at \u001B[22m 13:59:03\r\n\u001B[2m   Duration \u001B[22m 4.60s\u001B[2m (transform 4.76s, setup 5.93s, import 420ms, tests 223ms, environment 1.63s)\u001B[22m\r\n\r\n",
+        "durationMs": 8254
+      },
+      {
+        "name": "vitest-types",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "",
+        "durationMs": 1244
+      },
+      {
+        "name": "dev-server-home",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\r\n\u003Chtml lang=\u0022de\u0022\u003E\r\n\u003Chead\u003E\n  \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\r\n    \u003Ctitle\u003Eandre-winkler it\u003C/title\u003E\r\n    \u003Cbase href=\u0022/\u0022\u003E\r\n    \u003Cmeta charset=\u0022utf-8\u0022\u003E\r\n    \u003Cmeta name=\u0022author\u0022 content=\u0022Andre Winkler\u0022\u003E\r\n    \u003Cmeta name=\u0022description\u0022 content=\u0022Andre Winkler IT\u0022\u003E\r\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1, shrink-to-fit=no\u0022\u003E\r\n    \u003C!--\r\n    \u003Cscript src=\u0022https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js\u0022 integrity=\u0022sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i\u002BtQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p\u0022 crossorigin=\u0022anonymous\u0022\u003E\u003C/script\u003E\r\n    \u003Cscript src=\u0022https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js\u0022 integrity=\u0022sha384-MrcW6ZMFYlzcLA8Nl\u002BNtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP\u002BJcXn/tWtIaxVXM\u0022 crossorigin=\u0022anonymous\u0022\u003E\u003C/script\u003E\r\n    \u003Clink href=\u0022https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css\u0022 type=\u0022text/css\u0022 rel=\u0022stylesheet\u0022 integrity=\u0022sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC\u0022 crossorigin=\u0022anonymous\u0022\u003E\r\n    --\u003E\r\n    \u003C!--\r\n    \u003Cscript src=\u0022https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js\u0022 integrity=\u0022sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg\u002BOMhuP\u002BIlRH9sENBO0LRn5q\u002B8nbTov4\u002B1p\u0022 crossorigin=\u0022anonymous\u0022\u003E\u003C/script\u003E\r\n    \u003Clink href=\u0022https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css\u0022 rel=\u0022stylesheet\u0022 integrity=\u0022sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3\u0022 crossorigin=\u0022anonymous\u0022\u003E    \r\n    --\u003E\r\n    \u003C!--\r\n    \u003Clink href=\u0022https://cdn.jsdelivr.net/npm/bootstrap-dark-5@1.0.2/dist/css/bootstrap-night.min.css\u0022 rel=\u0022stylesheet\u0022\u003E\r\n    --\u003E\r\n\u003Clink rel=\u0022stylesheet\u0022 href=\u0022styles.css\u0022\u003E\u003C/head\u003E\r\n\u003Cbody\u003E\r\n    \u003Capp-root\u003E\r\n        \u003Cdiv class=\u0022loader\u0022\u003E\u003C/div\u003E\r\n    \u003C/app-root\u003E\r\n\r\n    \u003Cfooter class=\u0022footer\u0022\u003E\r\n        \u003Cdiv class=\u0022container\u0022\u003E\r\n          \u003Cspan class=\u0022text-muted\u0022\u003E\u003Cstrong\u003Etippdiekistebier.de\u003C/strong\u003E / (c) by Andre Winkler 2000-2026\u003C/span\u003E\r\n        \u003C/div\u003E\r\n      \u003C/footer\u003E\r\n\r\n    \u003Cscript src=\u0022https://code.jquery.com/jquery-3.6.0.slim.min.js\u0022 integrity=\u0022sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI=\u0022 crossorigin=\u0022anonymous\u0022\u003E\u003C/script\u003E    \r\n\u003Cscript src=\u0022polyfills.js\u0022 type=\u0022module\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022scripts.js\u0022 defer\u003E\u003C/script\u003E\u003Cscript src=\u0022main.js\u0022 type=\u0022module\u0022\u003E\u003C/script\u003E\u003C/body\u003E\r\n\u003C/html\u003E\r\n\n--- server output ---\n\r\n\u003E betoffice@1.6.5 start\r\n\u003E ng serve --port 48733\r\n\r\n\u001B[33m\u003E\u001B[39m Building...\r\n\u001B[32m\u221A\u001B[39m Building...\r\n\u001B[1mInitial chunk files\u001B[22m\u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m        \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\r\n\u001B[32mpolyfills.js\u001B[39m       \u001B[2m | \u001B[22m\u001B[2mpolyfills\u001B[22m    \u001B[2m | \u001B[22m  \u001B[36m1.02 MB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mstyles.css\u001B[39m         \u001B[2m | \u001B[22m\u001B[2mstyles\u001B[22m       \u001B[2m | \u001B[22m\u001B[36m380.21 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mmain.js\u001B[39m            \u001B[2m | \u001B[22m\u001B[2mmain\u001B[22m         \u001B[2m | \u001B[22m\u001B[36m360.48 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mscripts.js\u001B[39m         \u001B[2m | \u001B[22m\u001B[2mscripts\u001B[22m      \u001B[2m | \u001B[22m\u001B[36m180.79 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\r\n\u001B[1m \u001B[22m                  \u001B[2m | \u001B[22m\u001B[1mInitial total\u001B[22m\u001B[2m | \u001B[22m  \u001B[1m1.94 MB\u001B[22m\r\n\r\nApplication bundle generation complete. [2.998 seconds] - 2026-12-30T12:59:14.459Z\r\n\r\nWatch mode enabled. Watching for file changes...\r\nNOTE: Raw file sizes do not reflect development server per-request transformations.\r\n  \u001B[32m\u279C\u001B[39m  \u001B[1mLocal\u001B[22m:   \u001B[36mhttp://localhost:\u001B[1m48733\u001B[22m/\u001B[39m\r\n",
+        "durationMs": 4874
+      }
+    ],
+    "executions": [
+      {
+        "source": "build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\development\\projects\\betoffice\\web\\.worktree\\angular-update",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.12.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "10.9.2",
+        "cleanup": {
+          "RootProcessId": 5152,
+          "Completed": true,
+          "ProcessesObserved": 10,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "production-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build-release"
+        ],
+        "cwd": "C:\\development\\projects\\betoffice\\web\\.worktree\\angular-update",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.12.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "10.9.2",
+        "cleanup": {
+          "RootProcessId": 49736,
+          "Completed": true,
+          "ProcessesObserved": 10,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "typecheck",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "check-types"
+        ],
+        "cwd": "C:\\development\\projects\\betoffice\\web\\.worktree\\angular-update",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.12.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "10.9.2",
+        "cleanup": {
+          "RootProcessId": 57640,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "lint",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "C:\\development\\projects\\betoffice\\web\\.worktree\\angular-update",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.12.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "10.9.2",
+        "cleanup": {
+          "RootProcessId": 53196,
+          "Completed": true,
+          "ProcessesObserved": 9,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "test",
+          "--",
+          "--watch=false",
+          "--coverage"
+        ],
+        "cwd": "C:\\development\\projects\\betoffice\\web\\.worktree\\angular-update",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.12.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "10.9.2",
+        "cleanup": {
+          "RootProcessId": 40872,
+          "Completed": true,
+          "ProcessesObserved": 16,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-without-coverage",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "test",
+          "--",
+          "--watch=false"
+        ],
+        "cwd": "C:\\development\\projects\\betoffice\\web\\.worktree\\angular-update",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.12.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "10.9.2",
+        "cleanup": {
+          "RootProcessId": 33828,
+          "Completed": true,
+          "ProcessesObserved": 16,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "vitest-types",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "args": [
+          "node_modules/typescript/bin/tsc",
+          "-p",
+          "src/tsconfig.vitest.json",
+          "--noEmit"
+        ],
+        "cwd": "C:\\development\\projects\\betoffice\\web\\.worktree\\angular-update",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 48500,
+          "Completed": true,
+          "ProcessesObserved": 2,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "dev-server-home",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "start",
+          "--",
+          "--port",
+          "48733"
+        ],
+        "cwd": "C:\\development\\projects\\betoffice\\web\\.worktree\\angular-update",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.12.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "10.9.2",
+        "cleanup": {
+          "RootProcessId": 34840,
+          "Completed": true,
+          "ProcessesObserved": 14,
+          "ProcessesTerminated": 6,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "es2022",
+    "types": [],
+    "skipLibCheck": true
+  },
+  "files": [
+    "app/betoffice-json/betoffice-json.ts",
+    "polyfills.ts"
+  ],
+  "include": [
+    "**/*.spec.ts",
+    "**/*.test.ts",
+    "../vitest.config.ts"
+  ]
+}
