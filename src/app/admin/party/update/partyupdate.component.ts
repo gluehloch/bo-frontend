@@ -1,4 +1,5 @@
-import { Component, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Router, ActivatedRoute, ParamMap } from '@angular/router';
 
 import { map } from 'rxjs/operators';
@@ -6,16 +7,20 @@ import { map } from 'rxjs/operators';
 import { PartyService } from '../party.service';
 import { SpinnerComponent } from 'src/app/shared/spinner/spinner.component';
 import { AuthenticationWarningComponent } from 'src/app/authenticationwarning/authenticationwarning.component';
-import { disabled, form, FormField, required } from '@angular/forms/signals';
+import { disabled, form, FormRoot, FormField, required, submit } from '@angular/forms/signals';
 
 @Component({
     selector: 'party',
     templateUrl: './partyupdate.component.html',
     styleUrls: ['./partyupdate.component.css'],
-    imports: [FormField, SpinnerComponent, AuthenticationWarningComponent],
+    imports: [FormRoot, FormField, SpinnerComponent, AuthenticationWarningComponent],
     standalone: true,
 })
 export class PartyUpdateComponent implements OnInit {
+
+    private readonly partyService = inject(PartyService);
+    private readonly router = inject(Router);
+    private readonly activatedRoute = inject(ActivatedRoute);
 
     readonly party: WritableSignal<Rest.PartyJson> = signal({
         id: 0,
@@ -28,27 +33,54 @@ export class PartyUpdateComponent implements OnInit {
         title: '',
         emailNotificationEnabled: false,
     });
-    readonly partyForm = form(this.party, (path) => {
-        required(path.nickname);
-        disabled(path.nickname)
-        required(path.surname);
-        required(path.name);
-        required(path.mail);
-    });
+    readonly partyForm = form(
+        this.party, 
+        (path) => {
+            required(path.nickname);
+            disabled(path.nickname)
+            required(path.surname);
+            required(path.name);
+            required(path.mail);
+        }, {
+            submission: {
+                action: async() => {
+                    this.error.set(false);
+                    this.success.set(false);
+                    this.loading.set(true);
+                    try {
+                        const partyResponse = await this.partyService.updateParty(this.party()).toPromise();
+                        this.party.update(current => ({ ...current, ...partyResponse }));
+                        this.partyForm().reset();
+                        this.success.set(true);
+                        return undefined;
+                    } catch (error: unknown) {
+                        this.error.set(true);
+                        if (error instanceof HttpErrorResponse 
+                            && error.status === 400
+                            && error.error?.USER_MAIL_IS_NOT_VALID
+                        ) {
+                            return [{
+                                fieldTree: this.partyForm.mail,
+                                kind: 'server',
+                                message: 'Bitte geben Sie eine gültige E-Mail Adresse ein.',
+                            }];
+                        }
+                        console.error('Could not update party.', {error});
+                        return undefined;
+                    } finally {
+                        this.loading.set(false);
+                    }
+                }
+            }
+        }
+    );
 
     readonly loading = signal(true);
     readonly error = signal(false);
     readonly success = signal(false);
 
-    constructor(
-        private router: Router,
-        private route: ActivatedRoute,
-        private partyService: PartyService
-    ) {
-    }
-
     ngOnInit() {
-        this.route.params.pipe(map(params => params['nickname'])).subscribe((nickname) => {
+        this.activatedRoute.params.pipe(map(params => params['nickname'])).subscribe((nickname) => {
             this.partyService.findParty(nickname).subscribe((party: Rest.PartyJson) => {
                 this.party.update(current => ({ ...current, ...party }))
                 this.loading.set(false);
@@ -58,27 +90,9 @@ export class PartyUpdateComponent implements OnInit {
     }
 
     updateParty() {
+        this.error.set(false);
+        this.success.set(false);
         this.loading.set(true);
-        this.partyService.updateParty(this.party()).subscribe({
-            next: partyResponse => { this.party.update(current => ({ ...current, ...partyResponse })) },
-            error: error => {
-                this.success.set(false); // error und success? Braucht man beides?
-                console.error('Request completed with an error.', { error });
-                this.loading.set(false);
-                if (error?.status === 400) {
-                    this.error.set(true);
-                }
-                if (error?.error?.USER_MAIL_IS_NOT_VALID) {
-                    console.error(error?.error?.USER_MAIL_IS_NOT_VALID);
-                }
-            },
-            complete: () => {
-                console.info('Request completed successfully.');
-                this.partyForm().reset();
-                this.success.set(true);
-                this.loading.set(false);
-            }
-        });
     }
 
     abort() {

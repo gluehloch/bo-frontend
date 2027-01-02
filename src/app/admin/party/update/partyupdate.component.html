@@ -1,7 +1,7 @@
 <app-authentication-warning></app-authentication-warning>
 <app-spinner [enabled]="loading()"/>
 <h1>Teilnehmer ändern</h1>
-<form name="partyupdateform" novalidate (submit)="$event.preventDefault(); updateParty()">
+<form [formRoot]="partyForm">
     @if (success()) {
         <div class="alert alert-success" role="status">
             Die Daten wurden erfolgreich geändert.
@@ -36,6 +36,11 @@
         <label for="mail" class="form-label">Mail <span aria-hidden="true">*</span></label>
         <input type="email" class="form-control" id="mail" email
             [formField]="partyForm.mail"/>
+            <!--
+        @if (partyForm.mail().getError('server'); as mailError) {
+            <div class="invalid-feedback d-block">{{ mailError.message }}</div>
+        }
+        -->
             <!--
             [class.is-invalid]="mail.invalid && (mail.touched || partyupdateform.submitted)" 
 
