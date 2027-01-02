@@ -50,7 +50,7 @@ export class PartyUpdateComponent implements OnInit {
     ngOnInit() {
         this.route.params.pipe(map(params => params['nickname'])).subscribe((nickname) => {
             this.partyService.findParty(nickname).subscribe((party: Rest.PartyJson) => {
-                this.party.set(party);
+                this.party.update(current => ({ ...current, ...party }))
                 this.loading.set(false);
                 console.log('Party loaded:', party);
             });
